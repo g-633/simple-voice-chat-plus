@@ -113,3 +113,15 @@ Observed Native/Comfort/Local source gains matched expected correction
 and sampled source parameters remained unchanged. This does not yet
 establish EFX/occlusion/reverb compatibility; shipped Native fallback
 retained. See docs/verification/2026-12-04-physics-curves-probe.md.
+
+## EFX and experimental SPR opt-in
+
+152 new real OpenAL loopback EFX assertions pass, with proportional
+filtered/direct and wet RMS and unchanged effect parameters. Reverb
+tails remain after stopping sources. Added explicit experimental
+SPR curve opt-in, default off; v1 settings load safely and v2 saves
+mode and opt-in atomically. 501 core/SVC assertions pass, 37 GUI
+assertions on the new developer JAR. See
+docs/verification/2026-12-04-efx-and-physics-optin.md. Actual diverse
+SPR acoustics, Hear Self, transmit, physical scroll/HUD and full
+Gradle release build remain unverified.

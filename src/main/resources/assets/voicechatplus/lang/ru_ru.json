@@ -39,5 +39,9 @@
   "voicechatplus.distance.read_error": "Ошибка настроек; исходный файл сохранён.",
   "voicechatplus.distance.write_error": "Ошибка сохранения; прежний режим сохранён.",
   "voicechatplus.distance.physics": "Обнаружен Sound Physics: действует штатное затухание.",
-  "voicechatplus.distance.candidate": "Тестовая функция. Несовместимые источники используют штатную громкость."
+  "voicechatplus.distance.candidate": "Тестовая функция. Несовместимые источники используют штатную громкость.",
+  "voicechatplus.distance.experimental_label": "Кривые с SPR",
+  "voicechatplus.distance.experimental_on": "Эксперимент",
+  "voicechatplus.distance.experimental_off": "Штатный режим",
+  "voicechatplus.distance.physics_experimental": "Экспериментальная совместимость с SPR. Несовместимые источники используют штатную громкость."
 }

@@ -22,7 +22,22 @@ public final class DistanceSettingsTest {
                 check(DistanceSettings.effective(mode, true) == NATIVE);
                 check(DistanceSettings.effective(mode, false) == mode);
             }
-            for (String invalid : new String[]{"", "bad", "voicechatplus-distance-v2\nNATIVE\n", "x".repeat(129)}) {
+            Files.writeString(file, "voicechatplus-distance-v1\nCOMFORT\n");
+            check(store.loadSelection().equals(new DistanceSettings.Selection(COMFORT, false)));
+            for (var mode : DistanceGain.Mode.values()) {
+                for (boolean optIn : new boolean[]{false,true}) {
+                    var selection = new DistanceSettings.Selection(mode,optIn);
+                    store.save(selection);
+                    check(store.loadSelection().equals(selection));
+                    check(store.load()==mode);
+                    check(selection.effective(false)==mode);
+                    check(selection.effective(true)==(optIn?mode:NATIVE));
+                }
+            }
+            store.save(new DistanceSettings.Selection(COMFORT,true));
+            store.save(LOCAL);
+            check(store.loadSelection().equals(new DistanceSettings.Selection(LOCAL,true)));
+            for (String invalid : new String[]{"", "bad", "voicechatplus-distance-v2\nNATIVE\n", "voicechatplus-distance-v2\nNATIVE\nTRUE\n", "x".repeat(129)}) {
                 Files.writeString(file, invalid);
                 try { store.load(); throw new AssertionError("Invalid input accepted"); }
                 catch (IOException expected) { checks++; }

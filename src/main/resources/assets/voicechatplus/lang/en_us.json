@@ -39,5 +39,9 @@
   "voicechatplus.distance.read_error": "Invalid settings; original file preserved.",
   "voicechatplus.distance.write_error": "Save failed; previous mode retained.",
   "voicechatplus.distance.physics": "Sound Physics detected: Native fallback active.",
-  "voicechatplus.distance.candidate": "Experimental. Unsupported native sources retain original gain."
+  "voicechatplus.distance.candidate": "Experimental. Unsupported native sources retain original gain.",
+  "voicechatplus.distance.experimental_label": "SPR curves",
+  "voicechatplus.distance.experimental_on": "Experimental",
+  "voicechatplus.distance.experimental_off": "Safe fallback",
+  "voicechatplus.distance.physics_experimental": "Experimental SPR cooperation. Unsupported native sources retain original gain."
 }

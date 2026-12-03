@@ -12,15 +12,19 @@ public final class DistanceRuntime {
     private static final boolean PHYSICS = FabricLoader.getInstance().isModLoaded("sound_physics_remastered");
     private static DistanceGain.Mode requested = DistanceGain.Mode.NATIVE;
     private static boolean error;
+    private static boolean experimentalPhysics;
 
     private DistanceRuntime() {}
 
     public static void initialize() {
         try {
-            requested = STORE.load();
+            var selection = STORE.loadSelection();
+            requested = selection.mode();
+            experimentalPhysics = selection.experimentalPhysics();
             error = false;
         } catch (IOException | RuntimeException e) {
             error = true;
+            experimentalPhysics = false;
             requested = DistanceGain.Mode.NATIVE;
             System.getLogger("voicechatplus").log(System.Logger.Level.WARNING, "Invalid distance settings; using Native", e);
         }
@@ -28,17 +32,23 @@ public final class DistanceRuntime {
     }
 
     public static void save(DistanceGain.Mode mode) throws IOException {
-        STORE.save(mode);
+        save(mode, experimentalPhysics);
+    }
+
+    public static void save(DistanceGain.Mode mode, boolean optIn) throws IOException {
+        STORE.save(new DistanceSettings.Selection(mode, optIn));
+        experimentalPhysics = optIn;
         requested = mode;
         error = false;
         publish();
     }
 
     private static void publish() {
-        SoftwareDistanceAdapter.setMode(DistanceSettings.effective(requested, PHYSICS));
+        SoftwareDistanceAdapter.setMode(new DistanceSettings.Selection(requested, experimentalPhysics).effective(PHYSICS));
     }
 
     public static DistanceGain.Mode requested() { return requested; }
     public static boolean physicsPresent() { return PHYSICS; }
+    public static boolean experimentalPhysics() { return experimentalPhysics; }
     public static boolean error() { return error; }
 }
