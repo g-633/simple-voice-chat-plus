@@ -84,3 +84,12 @@ unchanged artifact passed all 10 real connection/receive/disable/restore
 assertions. See docs/verification/2026-12-04-network-receive-pass.md.
 Actual microphone transmit, dimension changes, physical input/HUD,
 SPR acoustic cooperation and release build remain unverified.
+
+## Dimension and outgoing event gate
+
+22 assertions passed on actual Overworld/Nether/End/Overworld
+transitions, including the native SVC outgoing event dispatcher,
+native mute preservation and network channel restoration. See
+docs/verification/2026-12-04-dimension-probe.md. Synthetic frames
+did not traverse microphone capture/encoder/outgoing UDP; that
+end-to-end transmission remains a separate release gate.
