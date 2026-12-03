@@ -18,6 +18,8 @@ public final class SoftwareDistanceAdapter {
         mode = Objects.requireNonNull(replacement);
     }
 
+    public static DistanceGain.Mode getMode() { return mode; }
+
     public static float distanceFactor(float range, Vec3 position) {
         var current = mode;
         if (current == DistanceGain.Mode.NATIVE) {

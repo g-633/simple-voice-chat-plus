@@ -28,3 +28,11 @@ entrypoint, SVC main-menu entry, rebindable volume modifier and crosshair
 feedback. See docs/profile-ui.md. Local dev build and 309 standalone checks
 pass; visual and functional runtime tests remain open. Rules apply after
 client restart in this build.
+
+## Distance settings integration
+
+Current integration includes live profile saves, the native OpenAL correction
+candidate, registered software/native distance Mixins and distance settings
+GUI. 1646 local assertions passed (434 core/SVC and 1212 loopback).
+SPR presence conservatively selects Native; custom curves with SPR and
+full buffered/local audio suppression remain open. See docs/distance-settings.md.

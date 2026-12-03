@@ -8,7 +8,7 @@ import io.github.g633.voicechatplus.core.ProfileSession;
 import java.util.Objects;
 
 /**
- * Experimental public-API audio boundary. Not registered by the game yet.
+ * Experimental public-API audio boundary; policy snapshot is read once per event.
  * Native user settings are left untouched; native SVC enforces its own mute.
  */
 public final class SvcAudioGate {
@@ -26,13 +26,13 @@ public final class SvcAudioGate {
     }
 
     void outgoing(ClientSoundEvent event) {
-        if (!session.state().allowTransmit(false, false)) {
+        if (!session.state().passOutgoing()) {
             event.cancel();
         }
     }
 
     void incoming(ClientReceiveSoundEvent event) {
-        if (!session.state().allowReceive(false)) {
+        if (!session.state().passIncoming()) {
             short[] audio = event.getRawAudio();
             if (audio != null && audio.length != 0) {
                 event.setRawAudio(new short[audio.length]);

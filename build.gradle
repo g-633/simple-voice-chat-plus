@@ -31,7 +31,7 @@ processResources {
 }
 def executableChecks = [
     'core.CoreTest', 'core.ProfileTest', 'core.ProfileStoreTest',
-    'core.ContextTrackerTest', 'core.VolumeStepTest', 'core.DistancePlaybackTest', 'core.ProfileEditorTest',
+    'core.ContextTrackerTest', 'core.VolumeStepTest', 'core.DistancePlaybackTest', 'core.ProfileEditorTest', 'core.LiveProfileTest', 'core.DistanceSettingsTest',
     'integration.SvcAudioGateTest'
 ]
 executableChecks.each { checkClass ->

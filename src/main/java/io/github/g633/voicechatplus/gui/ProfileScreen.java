@@ -1,6 +1,7 @@
 package io.github.g633.voicechatplus.gui;
 
 import io.github.g633.voicechatplus.core.*;
+import io.github.g633.voicechatplus.RuntimeState;
 import io.github.g633.voicechatplus.integration.FabricContextAdapter;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -53,7 +54,7 @@ public final class ProfileScreen extends Screen {
     @Override protected void init() {
         formWidth = Math.min(320, Math.max(100, width - 24));
         left = (width - formWidth) / 2;
-        top = Math.max(4, (height - 216) / 2);
+        top = Math.max(4, (height - 244) / 2);
         server = addRenderableWidget(new EditBox(font, left, top + 31, formWidth, 20, tr("server")));
         server.setMaxLength(1024);
         server.setValue(serverText);
@@ -80,6 +81,9 @@ public final class ProfileScreen extends Screen {
                 .bounds(left, top + 148, half, 20).build());
         addRenderableWidget(Button.builder(tr("done"), b -> onClose())
                 .bounds(left + half + 4, top + 148, formWidth - half - 4, 20).build());
+        addRenderableWidget(Button.builder(tr("distance_open"), b ->
+                minecraft.gui.setScreen(new DistanceScreen(this)))
+                .bounds(left, top + 174, formWidth, 20).build());
         server.setResponder(v -> { serverText = v; refreshSelection(); });
         dimension.setResponder(v -> { dimensionText = v; refreshSelection(); });
         refreshSelection();
@@ -114,6 +118,7 @@ public final class ProfileScreen extends Screen {
             }
             var next = ProfileEditor.update(saved, serverKey(), worldKey(), policy.getValue());
             if (!next.equals(saved)) store.save(next);
+            RuntimeState.instance().tracker().applySaved(next);
             saved = next;
             status = tr("saved");
         } catch (IOException | RuntimeException e) {
@@ -127,12 +132,12 @@ public final class ProfileScreen extends Screen {
         graphics.centeredText(font, title, width / 2, top + 3, 0xFFFFFFFF);
         graphics.text(font, tr("server"), left, top + 20, 0xFFE0E0E0);
         graphics.text(font, tr("dimension"), left, top + 58, 0xFFE0E0E0);
-        int row = top + 174;
+        int row = top + 200;
         for (var line : font.split(status, formWidth)) {
             graphics.text(font, line, left, row, 0xFFE0E0E0);
             row += 10;
         }
-        for (var line : font.split(tr("distance_native"), formWidth)) {
+        for (var line : font.split(tr("dimension_limit"), formWidth)) {
             graphics.text(font, line, left, row, 0xFFFFCC80);
             row += 10;
         }

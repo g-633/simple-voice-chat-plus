@@ -5,7 +5,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import java.io.IOException;
 import java.util.Map;
 
-/** One startup snapshot, shared across the Fabric and SVC entrypoints. */
+/** Shared policy state for Fabric, SVC and the settings screen. */
 public final class RuntimeState {
     private static final System.Logger LOG = System.getLogger("voicechatplus");
     private static final class Holder {
@@ -15,14 +15,10 @@ public final class RuntimeState {
 
     private final ProfileSession session;
     private final ContextTracker tracker;
-    private final boolean profileGateEnabled;
-    private final boolean configError;
 
     private RuntimeState(VoiceProfiles profiles, boolean error) {
-        session = new ProfileSession(profiles);
+        session = new ProfileSession(profiles, error);
         tracker = new ContextTracker(profiles, session);
-        configError = error;
-        profileGateEnabled = error || !profiles.servers().isEmpty();
     }
 
     private static RuntimeState load() {
@@ -39,6 +35,6 @@ public final class RuntimeState {
 
     public ProfileSession session() { return session; }
     public ContextTracker tracker() { return tracker; }
-    public boolean profileGateEnabled() { return profileGateEnabled; }
-    public boolean configError() { return configError; }
+    public boolean profileGateEnabled() { return session.state().gateEnabled(); }
+    public boolean configError() { return session.state().configError(); }
 }

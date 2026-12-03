@@ -9,6 +9,6 @@ public final class VoiceChatPlusPlugin implements VoicechatPlugin {
 
     @Override public void registerEvents(EventRegistration registration) {
         var runtime = RuntimeState.instance();
-        if (runtime.profileGateEnabled()) new SvcAudioGate(runtime.session()).register(registration);
+        new SvcAudioGate(runtime.session()).register(registration);
     }
 }

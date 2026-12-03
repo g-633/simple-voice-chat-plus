@@ -82,6 +82,24 @@ public final class SvcAudioGateTest {
         verify(registry, false, false);
         session.disconnect(gen);
         verify(registry, false, false);
+        var empty = new VoiceProfiles(Map.of());
+        var live = new ProfileSession(empty);
+        var tracker = new ContextTracker(empty, live);
+        var liveRegistry = new Registry();
+        new SvcAudioGate(live).register(liveRegistry);
+        verify(liveRegistry, true, true);
+        Object token = new Object();
+        tracker.join(token, "example.invalid:25565");
+        tracker.dimension(token, "minecraft:overworld");
+        var rule = ProfileEditor.update(empty, "example.invalid:25565",
+                "dimension:minecraft:overworld", MIC_MUTED);
+        tracker.applySaved(rule);
+        verify(liveRegistry, false, true);
+        tracker.applySaved(ProfileEditor.update(rule, "example.invalid:25565",
+                "dimension:minecraft:overworld", DISABLED));
+        verify(liveRegistry, false, false);
+        tracker.applySaved(empty);
+        verify(liveRegistry, true, true);
         System.out.println("SVC_GATE_TESTS=PASS checks=" + checks);
     }
 }
