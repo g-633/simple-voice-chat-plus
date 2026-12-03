@@ -12,3 +12,11 @@ The integration branch combines the earlier prototypes and Fabric bootstrap.
 Local offline dev packaging and standalone checks pass; see
 docs/runtime-integration.md. No game launch, full Gradle build, Mixin runtime
 verification, compatibility certification or release yet.
+
+## Client startup smoke
+
+The integrated developer artifact from bef3eb7 passed headless startup
+with clean SVC and with the installed AmbientSounds/SPR stack. See
+docs/verification/2026-12-04-client-startup.md for the exact artifact,
+scope, warnings and isolation correction. Functional voice/input and
+acoustic compatibility tests, settings UI and full Gradle build remain open.
