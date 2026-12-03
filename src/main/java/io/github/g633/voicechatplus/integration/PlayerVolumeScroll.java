@@ -1,15 +1,13 @@
 package io.github.g633.voicechatplus.integration;
 
-import de.maxhenkel.voicechat.VoicechatClient;
 import de.maxhenkel.voicechat.voice.client.ClientManager;
-import io.github.g633.voicechatplus.core.VolumeStep;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.EntityHitResult;
 import io.github.g633.voicechatplus.gui.VolumeControls;
 import io.github.g633.voicechatplus.gui.VolumeHud;
 
-/** Prototype, called only on the Minecraft client thread. */
+/** Called only on the Minecraft client thread. */
 public final class PlayerVolumeScroll {
     private PlayerVolumeScroll() {}
 
@@ -25,17 +23,10 @@ public final class PlayerVolumeScroll {
                 || !target.isAlive()
                 || !VolumeControls.held()) return false;
         var svc = ClientManager.getClient();
-        var config = VoicechatClient.PLAYER_VOLUME_CONFIG;
-        if (svc == null || svc.getConnection() == null || config == null) return false;
-        var id = target.getUUID();
-        double current = config.getVolume(id);
-        if (!Double.isFinite(current) || current < 0 || current > 4) return false;
-        double next = VolumeStep.adjust(current, vertical);
-        if (next != current) {
-            config.setVolume(id, next, "Volume of " + target.getName().getString());
-            config.save();
-        }
-        VolumeHud.show(client, target.getName(), (int) Math.round(next * 100));
+        if (svc == null || svc.getConnection() == null || !svc.getConnection().isConnected()) return false;
+        var adjusted = PlayerVolumeAdjustment.adjust(target.getUUID(), target.getName().getString(), vertical);
+        if (adjusted.isEmpty()) return false;
+        VolumeHud.show(client, target.getName(), (int) Math.round(adjusted.getAsDouble() * 100));
         return true;
     }
 

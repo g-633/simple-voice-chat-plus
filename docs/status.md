@@ -60,3 +60,11 @@ gain, static gain, explicit flush, local playback suppression and resume.
 See docs/verification/2026-12-04-speaker-probe.md and tests/qa/speakers.
 Network voice, automatic flush timing, input/HUD and SPR acoustic
 cooperation remain open.
+
+## Individual volume functional probe
+
+Fixed connected-state admission and native username-cache registration.
+447 core/SVC assertions and 27 in-client volume/config/key-mapping
+assertions passed. See docs/verification/2026-12-04-volume-probe.md.
+Actual target/input/HUD, connected voice, SPR acoustic cooperation
+and full Gradle build remain open.
