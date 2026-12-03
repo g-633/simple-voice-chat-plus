@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+cd "$(dirname "$0")/.."
+: "${JAVA_HOME:?Set JAVA_HOME to JDK 25}"
+mkdir -p build/core-test
+mapfile -t sources < <(find src/main/java src/test/java -name '*.java' -type f | sort)
+"$JAVA_HOME/bin/javac" --release 25 -d build/core-test "${sources[@]}"
+"$JAVA_HOME/bin/java" -cp build/core-test io.github.g633.voicechatplus.core.CoreTest

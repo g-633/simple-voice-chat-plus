@@ -1,0 +1,7 @@
+# Development status — 2026-12-03
+
+- Initial pure Java core was compiled and passed 41 checks on the workstation before publication. This imported GitHub revision still needs its own local verification.
+- Fabric bootstrap was prepared in local development history, using Gradle 9.8.0 and Loom 1.18.1. Full build failed before compilation when the Fabric Maven TLS handshake terminated resolving loader and API dependencies. Independent HTTPS connection probe timed out. Root cause unknown; do not disable certificate verification.
+- Bootstrap has not yet been imported into the canonical GitHub history.
+- No installable mod, game runtime verification, release, or GitHub Actions run.
+- Next gate: synchronize the workstation with GitHub in a separate clean checkout, rerun the core tests and import the bootstrap in a feature branch.
