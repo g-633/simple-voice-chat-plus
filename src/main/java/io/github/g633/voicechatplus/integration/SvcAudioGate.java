@@ -19,7 +19,8 @@ public final class SvcAudioGate {
     }
 
     public void register(EventRegistration events) {
-        events.registerEvent(ClientSoundEvent.class, this::outgoing);
+        // Cancel before ordinary listeners can create local sidetone/echo.
+        events.registerEvent(ClientSoundEvent.class, this::outgoing, Integer.MAX_VALUE);
         events.registerEvent(ClientReceiveSoundEvent.EntitySound.class, this::incoming);
         events.registerEvent(ClientReceiveSoundEvent.LocationalSound.class, this::incoming);
         events.registerEvent(ClientReceiveSoundEvent.StaticSound.class, this::incoming);

@@ -1,6 +1,7 @@
 package io.github.g633.voicechatplus.integration;
 
 import de.maxhenkel.voicechat.api.events.*;
+import de.maxhenkel.voicechat.plugins.EventBuilder;
 import de.maxhenkel.voicechat.plugins.impl.events.ClientSoundEventImpl;
 import de.maxhenkel.voicechat.plugins.impl.events.ClientReceiveSoundEventImpl.*;
 import io.github.g633.voicechatplus.core.*;
@@ -65,6 +66,34 @@ public final class SvcAudioGateTest {
         check(empty.getRawAudio().length == 0);
     }
 
+    @SuppressWarnings("unchecked")
+    private static void verifyPriority() {
+        var empty = new VoiceProfiles(Map.of());
+        var session = new ProfileSession(empty);
+        var tracker = new ContextTracker(empty, session);
+        var connection = new Object();
+        tracker.join(connection, "test");
+        tracker.dimension(connection, "minecraft:overworld");
+        var builder = EventBuilder.create();
+        var called = new java.util.concurrent.atomic.AtomicInteger();
+        // Simulate ordinary SPR-like local playback listener registered first.
+        builder.addEvent(ClientSoundEvent.class, e -> called.incrementAndGet(), 0);
+        new SvcAudioGate(session).register(builder::addEvent);
+        var listeners = builder.build().get(ClientSoundEvent.class);
+        check(listeners.size() == 2);
+        for (var policy : List.of(NORMAL, MIC_MUTED, DISABLED, NORMAL)) {
+            tracker.applySaved(ProfileEditor.update(empty, "test", null, policy));
+            int before = called.get();
+            var event = new ClientSoundEventImpl(new short[960], false);
+            for (var listener : listeners) {
+                ((Consumer<ClientSoundEvent>) listener).accept(event);
+                if (event.isCancelled()) break;
+            }
+            check(event.isCancelled() == (policy != NORMAL));
+            check(called.get() == before + (policy == NORMAL ? 1 : 0));
+        }
+    }
+
     public static void main(String[] args) {
         var session = new ProfileSession(new VoiceProfiles(Map.of("test",
             new VoiceProfiles.ServerProfile(NORMAL, Map.of("hub", MIC_MUTED, "off", DISABLED)))));
@@ -100,6 +129,7 @@ public final class SvcAudioGateTest {
         verify(liveRegistry, false, false);
         tracker.applySaved(empty);
         verify(liveRegistry, true, true);
+        verifyPriority();
         System.out.println("SVC_GATE_TESTS=PASS checks=" + checks);
     }
 }

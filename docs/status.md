@@ -93,3 +93,14 @@ native mute preservation and network channel restoration. See
 docs/verification/2026-12-04-dimension-probe.md. Synthetic frames
 did not traverse microphone capture/encoder/outgoing UDP; that
 end-to-end transmission remains a separate release gate.
+
+## Sound Physics native-fallback verification
+
+Outgoing event cancellation now precedes default-priority listeners;
+nine additional real SVC EventBuilder regression assertions pass.
+1688 total standalone checks. 15 actual positional network assertions
+passed with SPR and AmbientSounds loaded, including observed SPR
+positional processing and disable/restore. Custom curves with SPR
+remain guarded by the Native fallback; actual Hear Self enabled,
+microphone transmission, physical input/HUD and release build remain
+open. See docs/verification/2026-12-04-physics-probe.md.

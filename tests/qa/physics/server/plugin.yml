@@ -1,0 +1,5 @@
+name: VoicePlusNetworkQA
+version: 0.0.1
+main: voiceplus.qa.NetworkProbe
+api-version: '26.3'
+depend: [voicechat]
