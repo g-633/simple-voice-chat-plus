@@ -125,3 +125,15 @@ assertions on the new developer JAR. See
 docs/verification/2026-12-04-efx-and-physics-optin.md. Actual diverse
 SPR acoustics, Hear Self, transmit, physical scroll/HUD and full
 Gradle release build remain unverified.
+
+## Alpha release checkpoint
+
+At a34aafc, all 1885 standalone checks passed together and two
+developer builds reproduced SHA256 249a6d4b1d51506a58a8006fbef3253e276e83a09748daae5d2abb2d995c38cc.
+Artifact metadata audit passed (48 entries, 45 translation keys, six
+mixins). Gradle offline build failed because required Loader, Fabric API
+and Mod Menu versions were not cached; direct Fabric Maven HEAD timed
+out. No CI launched. A proposed combined Hear Self/network probe could
+not be started because the remote tool call was blocked; no evidence
+from that attempt. Consolidated manual acceptance and release gates are
+in docs/alpha-release.md. Working PepeLite and production unchanged.
