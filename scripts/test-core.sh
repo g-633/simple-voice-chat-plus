@@ -8,3 +8,4 @@ mapfile -t sources < <(find src/main/java/io/github/g633/voicechatplus/core src/
 "$JAVA_HOME/bin/java" -cp build/core-test io.github.g633.voicechatplus.core.CoreTest
 "$JAVA_HOME/bin/java" -cp build/core-test io.github.g633.voicechatplus.core.ProfileTest
 "$JAVA_HOME/bin/java" -cp build/core-test io.github.g633.voicechatplus.core.ProfileStoreTest
+"$JAVA_HOME/bin/java" -cp build/core-test io.github.g633.voicechatplus.core.ContextTrackerTest
