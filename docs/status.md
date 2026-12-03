@@ -43,3 +43,11 @@ The integration branch adds epoch-based admission/decoded-frame checks
 and source-local OpenAL queue draining. 1679 standalone assertions pass,
 including real isolated queue playback. See docs/playback-gate.md.
 Full voice-session and acoustic compatibility tests remain release gates.
+
+## Client GUI functional probe
+
+27 checks passed in a running isolated client, exercising native widgets,
+both menu entrypoints, live synthetic-context policy changes and persisted
+distance settings with the SPR Native fallback. See
+docs/verification/2026-12-04-gui-probe.md and tests/qa/client.
+Physical input, visual layout and connected voice remain release gates.
