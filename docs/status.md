@@ -5,3 +5,10 @@
 - Bootstrap has not yet been imported into the canonical GitHub history.
 - No installable mod, game runtime verification, release, or GitHub Actions run.
 - Next gate: synchronize the workstation with GitHub in a separate clean checkout, rerun the core tests and import the bootstrap in a feature branch.
+
+## Integration follow-up
+
+The integration branch combines the earlier prototypes and Fabric bootstrap.
+Local offline dev packaging and standalone checks pass; see
+docs/runtime-integration.md. No game launch, full Gradle build, Mixin runtime
+verification, compatibility certification or release yet.

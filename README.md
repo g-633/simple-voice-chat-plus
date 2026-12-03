@@ -21,3 +21,9 @@ The [linking exception](LINKING-EXCEPTION.md) provides additional permission und
 
 The Gradle wrapper components are licensed under Apache-2.0, see
 [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt). The full Fabric build is not yet verified.
+
+## Experimental integrated developer build
+
+See [runtime integration](docs/runtime-integration.md) for the local offline
+builder, tested scope and limitations. The integration branch is not a release.
+The distance Mixin is intentionally unregistered pending compatibility work.

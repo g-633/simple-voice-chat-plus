@@ -7,7 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.EntityHitResult;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /** Prototype, called only on the Minecraft client thread. */
 public final class PlayerVolumeScroll {
@@ -23,7 +23,7 @@ public final class PlayerVolumeScroll {
                 || !(hit.getEntity() instanceof Player target)
                 || target == client.player
                 || !target.isAlive()
-                || !shiftHeld(window)) return false;
+                || !shiftHeld()) return false;
         var svc = ClientManager.getClient();
         var config = VoicechatClient.PLAYER_VOLUME_CONFIG;
         if (svc == null || svc.getConnection() == null || config == null) return false;
@@ -40,8 +40,8 @@ public final class PlayerVolumeScroll {
         return true;
     }
 
-    private static boolean shiftHeld(long window) {
-        return GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
-            || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+    private static boolean shiftHeld() {
+        return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+            || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
     }
 }

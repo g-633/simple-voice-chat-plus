@@ -13,6 +13,7 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     compileOnly 'maven.modrinth:9eGKb6K1:x9jLR94Q'
     localRuntime 'maven.modrinth:9eGKb6K1:x9jLR94Q'
+    testImplementation 'maven.modrinth:9eGKb6K1:x9jLR94Q'
 }
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(25) }
@@ -25,9 +26,22 @@ processResources {
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }
 }
-tasks.register('coreTest', JavaExec) {
-    dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'io.github.g633.voicechatplus.core.CoreTest'
+def executableChecks = [
+    'core.CoreTest', 'core.ProfileTest', 'core.ProfileStoreTest',
+    'core.ContextTrackerTest', 'core.VolumeStepTest', 'core.DistancePlaybackTest',
+    'integration.SvcAudioGateTest'
+]
+executableChecks.each { checkClass ->
+    def taskName = 'verify' + checkClass.tokenize('.').last()
+    tasks.register(taskName, JavaExec) {
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = 'io.github.g633.voicechatplus.' + checkClass
+    }
+    tasks.named('check') { dependsOn tasks.named(taskName) }
 }
-tasks.named('check') { dependsOn tasks.named('coreTest') }
+
+tasks.named('jar') {
+    from('LICENSE')
+    from('LINKING-EXCEPTION.md')
+}

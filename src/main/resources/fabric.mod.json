@@ -3,11 +3,16 @@
   "id": "voicechatplus",
   "version": "${version}",
   "name": "Simple Voice Chat Plus",
-  "description": "Independent client-side voice chat quality-of-life add-on (development bootstrap).",
+  "description": "Independent client-side voice chat quality-of-life add-on (experimental integration).",
   "license": "GPL-3.0-only",
   "environment": "client",
   "entrypoints": {
-    "client": ["io.github.g633.voicechatplus.VoiceChatPlusClient"]
+    "client": [
+      "io.github.g633.voicechatplus.VoiceChatPlusClient"
+    ],
+    "voicechat": [
+      "io.github.g633.voicechatplus.integration.VoiceChatPlusPlugin"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
@@ -15,5 +20,8 @@
     "java": ">=25",
     "fabric-api": "*",
     "voicechat": "2.6.27+26.3"
-  }
+  },
+  "mixins": [
+    "voicechatplus.mixins.json"
+  ]
 }
