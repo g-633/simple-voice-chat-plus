@@ -18,3 +18,6 @@ No release, runtime integration or compatibility claim yet. Not affiliated with 
 
 Original project code is licensed under GNU GPL version 3 only. See [LICENSE](LICENSE).
 The [linking exception](LINKING-EXCEPTION.md) provides additional permission under GPLv3 section 7 for Minecraft and Simple Voice Chat. Their own licensing terms remain applicable. Other dependency and distribution permissions must be reviewed before release.
+
+The Gradle wrapper components are licensed under Apache-2.0, see
+[LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt). The full Fabric build is not yet verified.
