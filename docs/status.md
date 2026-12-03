@@ -68,3 +68,10 @@ Fixed connected-state admission and native username-cache registration.
 assertions passed. See docs/verification/2026-12-04-volume-probe.md.
 Actual target/input/HUD, connected voice, SPR acoustic cooperation
 and full Gradle build remain open.
+
+## Network QA checkpoint
+
+Isolated localhost Purpur/SVC server and one real client connected;
+SVC authentication and three actual-context assertions passed.
+Synthetic tone startup observed; receive/disable/restore probe remains
+incomplete. See docs/verification/2026-12-04-network-probe.md.
