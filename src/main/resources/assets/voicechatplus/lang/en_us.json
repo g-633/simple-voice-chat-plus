@@ -1,1 +1,26 @@
-{"voicechatplus.volume":"%s: %s%%"}
+{
+  "voicechatplus.volume": "%s: %s%%",
+  "voicechatplus.settings.title": "Voice Chat Plus — profiles",
+  "voicechatplus.settings.server": "Server address",
+  "voicechatplus.settings.dimension": "Dimension (empty = server default)",
+  "voicechatplus.settings.policy": "Mode",
+  "voicechatplus.settings.policy.inherit": "Inherit / remove rule",
+  "voicechatplus.settings.policy.normal": "Normal",
+  "voicechatplus.settings.policy.mic_muted": "Microphone muted",
+  "voicechatplus.settings.policy.disabled": "Voice disabled (experimental)",
+  "voicechatplus.settings.current_server": "Current server",
+  "voicechatplus.settings.current_dimension": "Current dimension",
+  "voicechatplus.settings.save": "Save rule",
+  "voicechatplus.settings.done": "Done",
+  "voicechatplus.settings.hint": "Select an address and optional dimension. Save applies after restarting Minecraft.",
+  "voicechatplus.settings.read_error": "Cannot read profiles. Existing file preserved.",
+  "voicechatplus.settings.write_error": "Could not save profiles. See client log.",
+  "voicechatplus.settings.changed": "Profiles changed externally. Review the rule and save again.",
+  "voicechatplus.settings.saved": "Saved. Restart Minecraft to apply.",
+  "voicechatplus.settings.no_server": "No multiplayer server identified.",
+  "voicechatplus.settings.no_dimension": "No current dimension.",
+  "voicechatplus.settings.distance_native": "Distance: Native only in this build. Dimension rules cannot identify same-dimension proxy worlds.",
+  "voicechatplus.settings.open": "Voice Chat Plus settings",
+  "key.voicechatplus.volume_modifier": "Hold to adjust voice volume",
+  "key.category.voicechatplus.controls": "Simple Voice Chat Plus"
+}

@@ -55,6 +55,7 @@ for uid, version in components:
 svc = mods / "voicechat-fabric-2.6.27+26.3.jar"
 fabric = mods / "fabric-api-0.166.2+26.3.jar"
 for path, digest in [
+    (mods / "modmenu-21.0.1.jar", "d7be5d007b1d908ee3c3109e337b208d94e6ef7dd6bd143397237a0e03579005"),
     (svc, "9e1c93144a3f7498e546102f6786aea6e4992866c4c5d21bd2e0edb702399153"),
     (fabric, "e8acacc7836f39237c83c2a664b039647ee36f93822797acc40cda44666002ea"),
 ]:

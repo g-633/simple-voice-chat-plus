@@ -29,10 +29,15 @@ public final class FabricContextAdapter {
             tracker.dimension(client.getConnection(), dimension(level)));
     }
 
-    static String serverKey(ClientPacketListener handler) {
+    public static String serverKey(ClientPacketListener handler) {
+        if (handler == null) return null;
         var data = handler.getServerData();
-        if (data == null || data.ip == null || !ServerAddress.isValidAddress(data.ip)) return null;
-        var address = ServerAddress.parseString(data.ip);
+        return data == null ? null : normalizeAddress(data.ip);
+    }
+
+    public static String normalizeAddress(String input) {
+        if (input == null || input.isBlank() || !ServerAddress.isValidAddress(input)) return null;
+        var address = ServerAddress.parseString(input);
         String host = address.getHost().toLowerCase(Locale.ROOT);
         if (host.isBlank()) return null;
         if (host.contains(":") && !host.startsWith("[")) host = "[" + host + "]";

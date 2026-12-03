@@ -4,10 +4,10 @@ import de.maxhenkel.voicechat.VoicechatClient;
 import de.maxhenkel.voicechat.voice.client.ClientManager;
 import io.github.g633.voicechatplus.core.VolumeStep;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.EntityHitResult;
-import com.mojang.blaze3d.platform.InputConstants;
+import io.github.g633.voicechatplus.gui.VolumeControls;
+import io.github.g633.voicechatplus.gui.VolumeHud;
 
 /** Prototype, called only on the Minecraft client thread. */
 public final class PlayerVolumeScroll {
@@ -23,7 +23,7 @@ public final class PlayerVolumeScroll {
                 || !(hit.getEntity() instanceof Player target)
                 || target == client.player
                 || !target.isAlive()
-                || !shiftHeld()) return false;
+                || !VolumeControls.held()) return false;
         var svc = ClientManager.getClient();
         var config = VoicechatClient.PLAYER_VOLUME_CONFIG;
         if (svc == null || svc.getConnection() == null || config == null) return false;
@@ -35,13 +35,8 @@ public final class PlayerVolumeScroll {
             config.setVolume(id, next, "Volume of " + target.getName().getString());
             config.save();
         }
-        client.gui.hud.setOverlayMessage(Component.translatable(
-                "voicechatplus.volume", target.getName(), Math.round(next * 100)), false);
+        VolumeHud.show(client, target.getName(), (int) Math.round(next * 100));
         return true;
     }
 
-    private static boolean shiftHeld() {
-        return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
-            || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
-    }
 }

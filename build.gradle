@@ -5,9 +5,12 @@ group = 'io.github.g633'
 version = mod_version
 repositories {
     mavenCentral()
+    maven { url = 'https://maven.terraformersmc.com/'; content { includeGroup 'com.terraformersmc' } }
     maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
 }
 dependencies {
+    compileOnly 'com.terraformersmc:modmenu:21.0.1'
+    localRuntime 'com.terraformersmc:modmenu:21.0.1'
     minecraft "com.mojang:minecraft:${minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
@@ -28,7 +31,7 @@ processResources {
 }
 def executableChecks = [
     'core.CoreTest', 'core.ProfileTest', 'core.ProfileStoreTest',
-    'core.ContextTrackerTest', 'core.VolumeStepTest', 'core.DistancePlaybackTest',
+    'core.ContextTrackerTest', 'core.VolumeStepTest', 'core.DistancePlaybackTest', 'core.ProfileEditorTest',
     'integration.SvcAudioGateTest'
 ]
 executableChecks.each { checkClass ->

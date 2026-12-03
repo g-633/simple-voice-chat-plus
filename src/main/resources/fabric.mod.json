@@ -12,6 +12,9 @@
     ],
     "voicechat": [
       "io.github.g633.voicechatplus.integration.VoiceChatPlusPlugin"
+    ],
+    "modmenu": [
+      "io.github.g633.voicechatplus.gui.VoiceChatPlusModMenu"
     ]
   },
   "depends": {
@@ -23,5 +26,8 @@
   },
   "mixins": [
     "voicechatplus.mixins.json"
-  ]
+  ],
+  "suggests": {
+    "modmenu": "21.0.1"
+  }
 }

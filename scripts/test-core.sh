@@ -11,3 +11,4 @@ mapfile -t sources < <(find src/main/java/io/github/g633/voicechatplus/core src/
 "$JAVA_HOME/bin/java" -cp build/core-test io.github.g633.voicechatplus.core.ContextTrackerTest
 "$JAVA_HOME/bin/java" -cp build/core-test io.github.g633.voicechatplus.core.VolumeStepTest
 "$JAVA_HOME/bin/java" -cp build/core-test io.github.g633.voicechatplus.core.DistancePlaybackTest
+"$JAVA_HOME/bin/java" -cp build/core-test io.github.g633.voicechatplus.core.ProfileEditorTest

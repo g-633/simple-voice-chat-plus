@@ -1,1 +1,26 @@
-{"voicechatplus.volume":"%s: %s%%"}
+{
+  "voicechatplus.volume": "%s: %s%%",
+  "voicechatplus.settings.title": "Voice Chat Plus — профили",
+  "voicechatplus.settings.server": "Адрес сервера",
+  "voicechatplus.settings.dimension": "Измерение (пусто = весь сервер)",
+  "voicechatplus.settings.policy": "Режим",
+  "voicechatplus.settings.policy.inherit": "Наследовать / удалить",
+  "voicechatplus.settings.policy.normal": "Обычный",
+  "voicechatplus.settings.policy.mic_muted": "Микрофон выключен",
+  "voicechatplus.settings.policy.disabled": "Голос отключён (тестовый)",
+  "voicechatplus.settings.current_server": "Текущий сервер",
+  "voicechatplus.settings.current_dimension": "Текущее измерение",
+  "voicechatplus.settings.save": "Сохранить",
+  "voicechatplus.settings.done": "Готово",
+  "voicechatplus.settings.hint": "Выберите адрес и измерение. Правило применится после перезапуска Minecraft.",
+  "voicechatplus.settings.read_error": "Ошибка чтения профилей. Исходный файл сохранён.",
+  "voicechatplus.settings.write_error": "Не удалось сохранить профили. См. журнал клиента.",
+  "voicechatplus.settings.changed": "Профили изменены извне. Проверьте правило и сохраните снова.",
+  "voicechatplus.settings.saved": "Сохранено. Перезапустите Minecraft.",
+  "voicechatplus.settings.no_server": "Сетевой сервер не определён.",
+  "voicechatplus.settings.no_dimension": "Нет текущего измерения.",
+  "voicechatplus.settings.distance_native": "Затухание: штатное. Миры за прокси с одинаковым измерением не различаются.",
+  "voicechatplus.settings.open": "Настройки Voice Chat Plus",
+  "key.voicechatplus.volume_modifier": "Удерживать для изменения громкости",
+  "key.category.voicechatplus.controls": "Simple Voice Chat Plus"
+}

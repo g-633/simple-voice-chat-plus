@@ -20,3 +20,11 @@ with clean SVC and with the installed AmbientSounds/SPR stack. See
 docs/verification/2026-12-04-client-startup.md for the exact artifact,
 scope, warnings and isolation correction. Functional voice/input and
 acoustic compatibility tests, settings UI and full Gradle build remain open.
+
+## Settings and volume UI
+
+The integration branch implements a native profile editor, optional Mod Menu
+entrypoint, SVC main-menu entry, rebindable volume modifier and crosshair
+feedback. See docs/profile-ui.md. Local dev build and 309 standalone checks
+pass; visual and functional runtime tests remain open. Rules apply after
+client restart in this build.
