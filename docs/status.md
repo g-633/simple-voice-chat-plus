@@ -75,3 +75,12 @@ Isolated localhost Purpur/SVC server and one real client connected;
 SVC authentication and three actual-context assertions passed.
 Synthetic tone startup observed; receive/disable/restore probe remains
 incomplete. See docs/verification/2026-12-04-network-probe.md.
+
+## Network receive gate
+
+The prior receive admission blocker was incomplete SVC onboarding in
+the QA client. With onboarding finished and native mute retained, the
+unchanged artifact passed all 10 real connection/receive/disable/restore
+assertions. See docs/verification/2026-12-04-network-receive-pass.md.
+Actual microphone transmit, dimension changes, physical input/HUD,
+SPR acoustic cooperation and release build remain unverified.

@@ -1,4 +1,4 @@
-# Isolated network QA (incomplete)
+# Isolated network QA
 
 Compile the client probe against target Minecraft/Fabric/SVC and Voice
 Chat Plus. Compile the server probe against Purpur API and the Bukkit SVC
@@ -13,5 +13,7 @@ after the client exits. Null audio output, no actual microphone needed.
 
 Server sends a 30-second generated tone to the connected client only.
 Client checks real Fabric context, network audio channel, disable and
-restore. Current probe does not yet pass the receive stage: see the
-dated verification. Do not claim a completed network audio test.
+restore. Before joining, finish SVC onboarding in the isolated client (native
+config onboarding_finished=true), keep muted=true, PTT and disabled=false.
+Expected marker: VOICEPLUS_NETWORK=PASS checks=10. See
+docs/verification/2026-12-04-network-receive-pass.md for exact scope.
