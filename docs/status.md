@@ -51,3 +51,12 @@ both menu entrypoints, live synthetic-context policy changes and persisted
 distance settings with the SPR Native fallback. See
 docs/verification/2026-12-04-gui-probe.md and tests/qa/client.
 Physical input, visual layout and connected voice remain release gates.
+
+## SVC speaker functional probe
+
+19 assertions passed against all three real SVC speaker implementations
+in a running isolated client without SPR. Verified native/Comfort source
+gain, static gain, explicit flush, local playback suppression and resume.
+See docs/verification/2026-12-04-speaker-probe.md and tests/qa/speakers.
+Network voice, automatic flush timing, input/HUD and SPR acoustic
+cooperation remain open.
