@@ -104,3 +104,12 @@ positional processing and disable/restore. Custom curves with SPR
 remain guarded by the Native fallback; actual Hear Self enabled,
 microphone transmission, physical input/HUD and release build remain
 open. See docs/verification/2026-12-04-physics-probe.md.
+
+## Experimental SPR + custom curves
+
+On the unchanged 6ecb2557 developer artifact, 11 QA assertions passed
+with a positional UDP stream and explicit test-only mode override.
+Observed Native/Comfort/Local source gains matched expected correction
+and sampled source parameters remained unchanged. This does not yet
+establish EFX/occlusion/reverb compatibility; shipped Native fallback
+retained. See docs/verification/2026-12-04-physics-curves-probe.md.

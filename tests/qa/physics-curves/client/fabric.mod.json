@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"voiceplus_curve_qa","version":"0.0.1","environment":"client","entrypoints":{"client":["voiceplus.qa.Probe"],"voicechat":["voiceplus.qa.Probe"]},"depends":{"voicechatplus":"*","sound_physics_remastered":"*"}}
