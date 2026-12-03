@@ -73,13 +73,20 @@ public final class ProfileSession {
     }
 
     private void publish(long generation, String serverKey, String worldKey, VoicePolicy policy) {
-        state = new State(generation, serverKey, worldKey,
-                configError ? VoicePolicy.DISABLED : policy,
-                configError || !profiles.servers().isEmpty(), configError);
+        var before = state;
+        var effective = configError ? VoicePolicy.DISABLED : policy;
+        boolean enabled = configError || !profiles.servers().isEmpty();
+        boolean pass = !enabled || (serverKey != null && effective.allowReceive(false));
+        long epoch = before == null ? 0 : before.playbackEpoch();
+        if (before != null && before.passIncoming() != pass) epoch = Math.incrementExact(epoch);
+        state = new State(generation, serverKey, worldKey, effective, enabled, configError, epoch);
     }
 
     public record State(long generation, String serverKey, String worldKey, VoicePolicy policy,
-                        boolean gateEnabled, boolean configError) {
+                        boolean gateEnabled, boolean configError, long playbackEpoch) {
+        public boolean acceptsPlayback(long submittedEpoch) {
+            return passIncoming() && playbackEpoch == submittedEpoch;
+        }
         public boolean passOutgoing() { return !gateEnabled || allowTransmit(false, false); }
         public boolean passIncoming() { return !gateEnabled || allowReceive(false); }
         public boolean connected() { return serverKey != null; }

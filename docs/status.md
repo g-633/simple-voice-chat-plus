@@ -36,3 +36,10 @@ candidate, registered software/native distance Mixins and distance settings
 GUI. 1646 local assertions passed (434 core/SVC and 1212 loopback).
 SPR presence conservatively selects Native; custom curves with SPR and
 full buffered/local audio suppression remain open. See docs/distance-settings.md.
+
+## Queued playback gate
+
+The integration branch adds epoch-based admission/decoded-frame checks
+and source-local OpenAL queue draining. 1679 standalone assertions pass,
+including real isolated queue playback. See docs/playback-gate.md.
+Full voice-session and acoustic compatibility tests remain release gates.
