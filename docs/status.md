@@ -216,3 +216,15 @@ assertions and 48 GUI checks per locale (EN/RU) pass on exact developer
 artifact cb8d60c8. See docs/verification/2026-12-04-context-ui.md.
 Physical UI, live proxy transitions and connected voice acceptance
 remain open. No change to installed alpha or release CI.
+
+## Alpha.2 QA candidate
+
+Version bumped to 0.1.0-alpha.2. Reproducible local developer JAR
+65df411d, 2183 standalone assertions passed, content audit passed.
+Installed only into closed PepeLite-VoicePlus-QA with the local
+five-group registry; previous alpha.1 retained for rollback and
+existing profile/distance settings unchanged. Another running
+instance was left untouched. Exact new runtime and live transitions
+not yet tested, hosted CI and publication remain pending. See
+docs/verification/2026-12-04-alpha2-qa-prepared.md and
+docs/release/manual-qa-alpha2-ru.md.
