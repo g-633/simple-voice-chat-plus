@@ -234,3 +234,8 @@ groups recognized. Exact installed binary and registry verified.
 Do not relax matching; alpha.3 adds opt-in bounded diagnostic
 snapshots, no policy changes. 936 core/SVC assertions pass.
 See docs/verification/2026-12-04-alpha2-live-context.md.
+
+Diagnostic alpha.3 installed in closed QA instance only; previous
+alpha.2 retained for rollback. Local diagnostic marker enabled;
+registry and existing settings unchanged. Awaiting MP1/MP2
+observations. No runtime fix claimed.

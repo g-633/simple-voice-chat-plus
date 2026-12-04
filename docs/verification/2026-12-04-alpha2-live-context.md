@@ -27,3 +27,11 @@ Local developer binary SHA256:
 Not yet installed or runtime-tested at this checkpoint.
 Next: capture MP1/MP2 after normal manual joins, compare with a
 recognized group, identify the exact failing condition before fixing.
+
+Follow-up: installed exact diagnostic alpha.3 in the closed
+PepeLite-VoicePlus-QA instance only. Another running instance
+was left untouched. Enabled the local diagnostic marker.
+Previous alpha.2 preserved in .voiceplus-alpha2-backup-8xo4b6oa.
+Profiles, distance and registry checksums unchanged; exactly one
+active addon JAR verified. Awaiting actual diagnostic observations,
+not a fix for MP classification. No client launched by assistant.
