@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"voiceplus_speaker_qa","version":"0.0.1","environment":"client","entrypoints":{"client":["voiceplus.qa.Probe"]},"depends":{"voicechatplus":"*"}}

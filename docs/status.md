@@ -5,3 +5,164 @@
 - Bootstrap has not yet been imported into the canonical GitHub history.
 - No installable mod, game runtime verification, release, or GitHub Actions run.
 - Next gate: synchronize the workstation with GitHub in a separate clean checkout, rerun the core tests and import the bootstrap in a feature branch.
+
+## Integration follow-up
+
+The integration branch combines the earlier prototypes and Fabric bootstrap.
+Local offline dev packaging and standalone checks pass; see
+docs/runtime-integration.md. No game launch, full Gradle build, Mixin runtime
+verification, compatibility certification or release yet.
+
+## Client startup smoke
+
+The integrated developer artifact from bef3eb7 passed headless startup
+with clean SVC and with the installed AmbientSounds/SPR stack. See
+docs/verification/2026-12-04-client-startup.md for the exact artifact,
+scope, warnings and isolation correction. Functional voice/input and
+acoustic compatibility tests, settings UI and full Gradle build remain open.
+
+## Settings and volume UI
+
+The integration branch implements a native profile editor, optional Mod Menu
+entrypoint, SVC main-menu entry, rebindable volume modifier and crosshair
+feedback. See docs/profile-ui.md. Local dev build and 309 standalone checks
+pass; visual and functional runtime tests remain open. Rules apply after
+client restart in this build.
+
+## Distance settings integration
+
+Current integration includes live profile saves, the native OpenAL correction
+candidate, registered software/native distance Mixins and distance settings
+GUI. 1646 local assertions passed (434 core/SVC and 1212 loopback).
+SPR presence conservatively selects Native; custom curves with SPR and
+full buffered/local audio suppression remain open. See docs/distance-settings.md.
+
+## Queued playback gate
+
+The integration branch adds epoch-based admission/decoded-frame checks
+and source-local OpenAL queue draining. 1679 standalone assertions pass,
+including real isolated queue playback. See docs/playback-gate.md.
+Full voice-session and acoustic compatibility tests remain release gates.
+
+## Client GUI functional probe
+
+27 checks passed in a running isolated client, exercising native widgets,
+both menu entrypoints, live synthetic-context policy changes and persisted
+distance settings with the SPR Native fallback. See
+docs/verification/2026-12-04-gui-probe.md and tests/qa/client.
+Physical input, visual layout and connected voice remain release gates.
+
+## SVC speaker functional probe
+
+19 assertions passed against all three real SVC speaker implementations
+in a running isolated client without SPR. Verified native/Comfort source
+gain, static gain, explicit flush, local playback suppression and resume.
+See docs/verification/2026-12-04-speaker-probe.md and tests/qa/speakers.
+Network voice, automatic flush timing, input/HUD and SPR acoustic
+cooperation remain open.
+
+## Individual volume functional probe
+
+Fixed connected-state admission and native username-cache registration.
+447 core/SVC assertions and 27 in-client volume/config/key-mapping
+assertions passed. See docs/verification/2026-12-04-volume-probe.md.
+Actual target/input/HUD, connected voice, SPR acoustic cooperation
+and full Gradle build remain open.
+
+## Network QA checkpoint
+
+Isolated localhost Purpur/SVC server and one real client connected;
+SVC authentication and three actual-context assertions passed.
+Synthetic tone startup observed; receive/disable/restore probe remains
+incomplete. See docs/verification/2026-12-04-network-probe.md.
+
+## Network receive gate
+
+The prior receive admission blocker was incomplete SVC onboarding in
+the QA client. With onboarding finished and native mute retained, the
+unchanged artifact passed all 10 real connection/receive/disable/restore
+assertions. See docs/verification/2026-12-04-network-receive-pass.md.
+Actual microphone transmit, dimension changes, physical input/HUD,
+SPR acoustic cooperation and release build remain unverified.
+
+## Dimension and outgoing event gate
+
+22 assertions passed on actual Overworld/Nether/End/Overworld
+transitions, including the native SVC outgoing event dispatcher,
+native mute preservation and network channel restoration. See
+docs/verification/2026-12-04-dimension-probe.md. Synthetic frames
+did not traverse microphone capture/encoder/outgoing UDP; that
+end-to-end transmission remains a separate release gate.
+
+## Sound Physics native-fallback verification
+
+Outgoing event cancellation now precedes default-priority listeners;
+nine additional real SVC EventBuilder regression assertions pass.
+1688 total standalone checks. 15 actual positional network assertions
+passed with SPR and AmbientSounds loaded, including observed SPR
+positional processing and disable/restore. Custom curves with SPR
+remain guarded by the Native fallback; actual Hear Self enabled,
+microphone transmission, physical input/HUD and release build remain
+open. See docs/verification/2026-12-04-physics-probe.md.
+
+## Experimental SPR + custom curves
+
+On the unchanged 6ecb2557 developer artifact, 11 QA assertions passed
+with a positional UDP stream and explicit test-only mode override.
+Observed Native/Comfort/Local source gains matched expected correction
+and sampled source parameters remained unchanged. This does not yet
+establish EFX/occlusion/reverb compatibility; shipped Native fallback
+retained. See docs/verification/2026-12-04-physics-curves-probe.md.
+
+## EFX and experimental SPR opt-in
+
+152 new real OpenAL loopback EFX assertions pass, with proportional
+filtered/direct and wet RMS and unchanged effect parameters. Reverb
+tails remain after stopping sources. Added explicit experimental
+SPR curve opt-in, default off; v1 settings load safely and v2 saves
+mode and opt-in atomically. 501 core/SVC assertions pass, 37 GUI
+assertions on the new developer JAR. See
+docs/verification/2026-12-04-efx-and-physics-optin.md. Actual diverse
+SPR acoustics, Hear Self, transmit, physical scroll/HUD and full
+Gradle release build remain unverified.
+
+## Alpha release checkpoint
+
+At a34aafc, all 1885 standalone checks passed together and two
+developer builds reproduced SHA256 249a6d4b1d51506a58a8006fbef3253e276e83a09748daae5d2abb2d995c38cc.
+Artifact metadata audit passed (48 entries, 45 translation keys, six
+mixins). Gradle offline build failed because required Loader, Fabric API
+and Mod Menu versions were not cached; direct Fabric Maven HEAD timed
+out. No CI launched. A proposed combined Hear Self/network probe could
+not be started because the remote tool call was blocked; no evidence
+from that attempt. Consolidated manual acceptance and release gates are
+in docs/alpha-release.md. Working PepeLite and production unchanged.
+
+## First hosted CI run
+
+Run 47234261704 at cabb1b1 compiled and assembled successfully, but
+Gradle :test failed on empty framework discovery. Corrected the
+test task configuration while retaining the main-based check
+dependencies. Native OpenAL tests remain separately verified.
+See docs/verification/2026-12-04-first-ci.md. Awaiting successful
+CI on the corrected commit; no release artifacts uploaded.
+
+## Successful hosted build and CI artifact
+
+Run 47235917135 succeeded at 4df34bb6 (501 Java/SVC assertions).
+Downloaded binary and sources JARs passed checksums, content and
+source parity audits. Exact CI binary 10555ecd passed 37 isolated
+GUI checks with SPR/AmbientSounds present.
+See docs/verification/2026-12-04-ci-artifact.md.
+The Gradle dependency/build blocker is resolved. Final connected
+and manual acceptance and publication remain outstanding.
+
+## Pre-acceptance release preparation
+
+Release copy (EN/RU), draft notes, Modrinth listing fields, bug report
+template, Russian acceptance checklist and scoped license/security
+reviews are in docs/release/. No binary/source code changes, new CI,
+installation or public release. ARR SVC license and public API-addon
+documentation verified; explicit coverage of internal Mixins is not
+established, so publication review remains open. Actual artwork and
+final platform metadata, acceptance and publication remain pending.

@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.g633.voicechatplus.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "MouseHandlerMixin",
+    "NativeSpeakerMixin",
+    "SoftwareSpeakerMixin",
+    "SpeakerPlaybackMixin",
+    "PacketPlaybackMixin",
+    "ChannelPlaybackMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
