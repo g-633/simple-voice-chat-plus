@@ -261,3 +261,10 @@ Map 1.47.2 has server level ID consumer. A separate passive QA-only
 probe compiled and installed in closed test instance; actual server
 support and hook application unverified. No addon/registry changes.
 See docs/verification/2026-12-04-world-id-research.md.
+
+2026-12-05: passive probe 0.0.1 caused a configuration disconnect
+because its helper was in the Mixin package. Fixed package/access
+in 0.0.2; isolated synthetic transformed-packet smoke passed.
+Only probe updated in closed QA instance. Real Xaero level callback
+and server World ID availability remain unverified. See
+docs/verification/2026-12-05-world-id-probe-disconnect.md.
