@@ -1,4 +1,6 @@
-package voiceplus.qa.worldid;
+package voiceplus.qa.worldid.mixin;
+
+import voiceplus.qa.worldid.ProbeLog;
 
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.ClientCommonPacketListener;

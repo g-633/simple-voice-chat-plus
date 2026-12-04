@@ -1,4 +1,6 @@
-package voiceplus.qa.worldid;
+package voiceplus.qa.worldid.mixin;
+
+import voiceplus.qa.worldid.ProbeLog;
 
 import xaero.map.message.LevelMapPropertiesConsumer;
 import xaero.map.server.level.LevelMapProperties;
