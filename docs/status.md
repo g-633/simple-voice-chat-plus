@@ -309,3 +309,14 @@ and friendly individual labels remain next gates. Live bridge
 acceptance and actual audio behavior not verified. Installed
 alpha.3 and research probe unchanged. See
 docs/verification/2026-12-05-world-id-provider.md.
+
+2026-12-05 alpha.5: structural TAB provider and individual-world
+GUI implemented. 1182 core/SVC checks PASS; 97 EN and 97 RU
+headless GUI checks PASS, without/with Xaero respectively.
+Repeated local build identical. Real structural label mapping
+not yet configured; needs opt-in live label observation. Next
+gate: exact alpha.5 manual QA replacement with private World ID
+fixture, live bridge acceptance and label collection; then
+structural registry and no-Xaero acceptance and connected audio
+regression. See docs/backend-context.md and
+docs/verification/2026-12-05-semantic-tab-world-ui.md.

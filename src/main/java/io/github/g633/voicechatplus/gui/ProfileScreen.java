@@ -16,7 +16,7 @@ import static io.github.g633.voicechatplus.gui.ProfileLabels.*;
 public final class ProfileScreen extends Screen {
     record Target(String server, String key) {}
     private record Context(Object connection, Object level, Object player,
-                           String server, String name, String dimension, String group) {}
+                           String server, String name, String dimension, String group, BackendEvidenceAdapter.Provider provider) {}
     private final Screen parent;
     private final Target fixed;
     private final ProfileStore store = new ProfileStore(FabricLoader.getInstance()
@@ -59,7 +59,7 @@ public final class ProfileScreen extends Screen {
                 ? host(server) : data.name;
         String dimension = level == null || player == null ? null : level.dimension().identifier().toString();
         String group = BackendEvidenceAdapter.currentGroup(minecraft);
-        return new Context(connection,level,player,server,name,dimension,group);
+        return new Context(connection,level,player,server,name,dimension,group,BackendEvidenceAdapter.provider(minecraft));
     }
 
     private List<Target> choices() {
@@ -69,7 +69,11 @@ public final class ProfileScreen extends Screen {
         options.add(new Target(context.server(),null));
         if (context.dimension() != null)
             options.add(new Target(context.server(),"dimension:"+context.dimension()));
-        if (context.group() != null) options.add(new Target(context.server(),context.group()));
+        if (context.group() != null) {
+            String parent = VoiceProfiles.parentGroup(context.group());
+            if (parent != null) options.add(new Target(context.server(),parent));
+            options.add(new Target(context.server(),context.group()));
+        }
         return options;
     }
 
@@ -173,7 +177,11 @@ public final class ProfileScreen extends Screen {
         graphics.centeredText(font,title,width/2,top+1,0xFFFFFFFF);
         line(graphics,fixed!=null?tr("editing",host(fixed.server())):tr("connected_to",context.server()==null
                 ?tr("unavailable"):context.name()),top+13,0xFFE0E0E0);
-        line(graphics,fixed!=null?tr("scope_label",scope(fixed.key())):tr("world_label",context.group()==null?tr("world_unknown"):tr("heuristic_group",scope(context.group()))),top+25,
+        line(graphics,fixed!=null?tr("scope_label",scope(fixed.key())):tr("world_label",context.group()==null?tr("world_unknown"):tr(switch (context.provider()) {
+                    case WORLD_ID -> "world_id_group";
+                    case SEMANTIC_TAB -> "semantic_group";
+                    case LEGACY_TAB -> "heuristic_group";
+                },scope(context.group()))),top+25,
                 fixed==null && context.group()==null?0xFFFFCC80:0xFFE0E0E0);
         line(graphics,tr("dimension_label",context.dimension()==null?tr("unavailable"):scope("dimension:"+context.dimension())),top+37,0xFFE0E0E0);
         var state=RuntimeState.instance().session().state();

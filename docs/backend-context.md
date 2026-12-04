@@ -272,3 +272,59 @@ friendly child labels, parent selection in quick settings, advanced
 editor child-key support and structural TAB fallback are still open.
 No new binary or registry is installed in the manual QA instance
 yet. See dated provider verification for startup and hook evidence.
+
+## Seventh implementation gate — structural TAB and individual-world UI
+
+SemanticTab extracts exactly one dedicated "Мир:" or "World:" line
+from a bounded header, optionally surrounded by centered dots.
+It normalizes horizontal space but preserves case and all digits.
+Labels are bounded to 80 characters of letters/marks/numbers,
+spaces and limited punctuation. Malformed, missing, duplicate or
+ambiguous fields are rejected. The screenshot-derived example
+"Мир: Постройки #1" is a synthetic parser fixture, not confirmation
+of the exact Component.getString() content of every live world.
+
+Optional local config/voicechatplus/tab-worlds is bounded to
+64 KiB and 128 rows, with header voicechatplus-tab-worlds-v1.
+Each LF-terminated TSV row contains:
+context name (flat or parent/child), canonical endpoint,
+dimension SHA256, brand SHA256, exact canonical world label,
+game mode, four ability flags (invulnerable, mayFly, instantBuild,
+mayBuild). The decoder hashes the label and uses a constant empty
+footer digest internally. It rejects duplicate signatures, malformed
+names/labels/ports/digests/flags, oversize files and final-component
+symlinks. No real server mapping is bundled. A missing or rejected
+file leaves that provider unconfigured.
+
+The adapter maintains a separate packet-to-rendered semantic evidence
+tuple. Only a fresh exact registered label and matching dimension,
+brand, mode and ability flags can stabilize for 40 consecutive ticks.
+Header decoration and footer changes do not reset structural
+stabilization. Changed label, identity and lifecycle boundaries
+invalidate it. On supported Xaero plus a configured ID endpoint,
+server ID remains preferred, with no downgrade when ID is expected
+but unresolved. Otherwise, a configured structural endpoint selects
+semantic TAB; missing/unknown/conflicting semantic evidence cannot
+downgrade to the old signature provider. Unconfigured endpoints
+retain the legacy behavior. Positive known-group disagreement is
+latched; parent/child agreement is compatible, sibling disagreement
+is not. ID and semantic classifiers still provide heuristic context,
+not authorization. Actual connected timing needs acceptance.
+
+Optional QA marker config/voicechatplus/tab-label-diagnostics
+enables bounded (128 per launch) logs of only the extracted canonical
+label plus a local evidence epoch, on configured endpoints with
+active player/level. No raw header/footer, player list or payload
+body is logged. This opt-in local diagnostic is separate from the
+normal backend-diagnostics marker. Use to confirm all exact live
+labels before constructing the local structural registry. Do not
+guess labels or publish the real endpoint/IDs/logs.
+
+Quick settings offer server, dimension, parent group and individual
+world where available; the current individual world is the default.
+The saved-profile list includes registry and saved parent/child
+keys, even offline. Friendly RU/EN MR1/MR2/MP1/MP2 labels, source
+indicator (World ID / TAB / legacy heuristic), advanced editor
+validation for one parent/child segment. Existing policy storage
+and inheritance remain unchanged. Offline list display is not proof
+of live provider classification or audio behavior.

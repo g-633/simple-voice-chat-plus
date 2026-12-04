@@ -22,6 +22,10 @@ final class ProfileLabels {
             case "group:hub" -> tr("group.hub");
             case "group:mr-group" -> tr("group.mr");
             case "group:mp-group" -> tr("group.mp");
+            case "group:mr-group/mr1" -> tr("group.mr1");
+            case "group:mr-group/mr2" -> tr("group.mr2");
+            case "group:mp-group/mp1" -> tr("group.mp1");
+            case "group:mp-group/mp2" -> tr("group.mp2");
             case "group:tz" -> tr("group.tz");
             case "group:mf" -> tr("group.mf");
             default -> key.startsWith("group:") ? Component.literal(key.substring(6))

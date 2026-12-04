@@ -66,7 +66,7 @@ public record VoiceProfiles(Map<String, ServerProfile> servers) {
     }
 
     /** A single explicit hierarchy segment; ordinary existing group keys are unchanged. */
-    static String parentGroup(String key) {
+    public static String parentGroup(String key) {
         if (!key.matches("group:[a-z0-9][a-z0-9_-]{0,63}/[a-z0-9][a-z0-9_-]{0,63}")) return null;
         return key.substring(0,key.indexOf('/'));
     }

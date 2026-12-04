@@ -135,6 +135,11 @@ public final class WorldIdContextTest {
         check(ContextProviderChoice.select(true,stable,coarse)==stable);
         check(ContextProviderChoice.select(false,stable,coarse)==coarse);
         check(ContextProviderChoice.select(false,unknown,coarse)==coarse);
+        check(ContextProviderChoice.select(false,true,stable,unknown,coarse)==unknown);
+        check(ContextProviderChoice.select(false,true,unknown,stable,coarse)==stable);
+        check(ContextProviderChoice.select(true,true,unknown,stable,coarse)==unknown);
+        check(ContextProviderChoice.select(false,false,stable,unknown,coarse)==coarse);
+        check(!ContextProviderChoice.contradictory("group:build",A));
         check(!ContextProviderChoice.contradictory(A,"group:build"));
         check(!ContextProviderChoice.contradictory(A,A));
         check(!ContextProviderChoice.contradictory(A,null));

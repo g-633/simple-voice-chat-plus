@@ -56,7 +56,7 @@
   "voicechatplus.settings.group.mp": "МП1 / МП2",
   "voicechatplus.settings.group.tz": "ТЗ",
   "voicechatplus.settings.group.mf": "МФ",
-  "voicechatplus.settings.world_label": "Группа миров: %s",
+  "voicechatplus.settings.world_label": "Мир: %s",
   "voicechatplus.settings.world_unknown": "Не определена",
   "voicechatplus.settings.connected_to": "Сервер: %s",
   "voicechatplus.settings.editing": "Редактор профиля: %s",
@@ -64,11 +64,17 @@
   "voicechatplus.settings.unavailable": "Недоступно",
   "voicechatplus.settings.quick_hint": "Выберите область и режим, затем сохраните.",
   "voicechatplus.settings.context_changed": "Контекст изменился. Выберите правило снова.",
-  "voicechatplus.settings.advanced_hint": "Для групп нужен локальный реестр. Определение эвристическое.",
+  "voicechatplus.settings.advanced_hint": "Группы и миры требуют локального реестра. Идентификаторы не являются авторизацией.",
   "voicechatplus.settings.saved_hint": "Выберите сервер или группу миров.",
   "voicechatplus.settings.no_saved": "Нет профилей. Используйте текущий сервер или расширенные настройки.",
   "voicechatplus.settings.previous": "Назад",
   "voicechatplus.settings.next": "Далее",
   "voicechatplus.settings.dimension_label": "Измерение: %s",
-  "voicechatplus.settings.heuristic_group": "%s (по признакам)"
+  "voicechatplus.settings.heuristic_group": "%s (по признакам)",
+  "voicechatplus.settings.group.mr1": "МР1",
+  "voicechatplus.settings.group.mr2": "МР2",
+  "voicechatplus.settings.group.mp1": "МП1",
+  "voicechatplus.settings.group.mp2": "МП2",
+  "voicechatplus.settings.world_id_group": "%s (World ID)",
+  "voicechatplus.settings.semantic_group": "%s (TAB)"
 }

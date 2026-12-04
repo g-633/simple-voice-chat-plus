@@ -56,7 +56,7 @@
   "voicechatplus.settings.group.mp": "MP1 / MP2",
   "voicechatplus.settings.group.tz": "TZ",
   "voicechatplus.settings.group.mf": "MF",
-  "voicechatplus.settings.world_label": "World group: %s",
+  "voicechatplus.settings.world_label": "World: %s",
   "voicechatplus.settings.world_unknown": "Not identified",
   "voicechatplus.settings.connected_to": "Server: %s",
   "voicechatplus.settings.editing": "Editing profile: %s",
@@ -64,11 +64,17 @@
   "voicechatplus.settings.unavailable": "Unavailable",
   "voicechatplus.settings.quick_hint": "Choose scope and mode, then save.",
   "voicechatplus.settings.context_changed": "Context changed. Select the rule again.",
-  "voicechatplus.settings.advanced_hint": "Group IDs require a local registry. Detection is heuristic.",
+  "voicechatplus.settings.advanced_hint": "Groups and worlds require a local registry. IDs do not authenticate the server.",
   "voicechatplus.settings.saved_hint": "Select a server or world group to edit.",
   "voicechatplus.settings.no_saved": "No profiles yet. Use current server or Advanced.",
   "voicechatplus.settings.previous": "Previous",
   "voicechatplus.settings.next": "Next",
   "voicechatplus.settings.dimension_label": "Dimension: %s",
-  "voicechatplus.settings.heuristic_group": "%s (heuristic)"
+  "voicechatplus.settings.heuristic_group": "%s (heuristic)",
+  "voicechatplus.settings.group.mr1": "MR1",
+  "voicechatplus.settings.group.mr2": "MR2",
+  "voicechatplus.settings.group.mp1": "MP1",
+  "voicechatplus.settings.group.mp2": "MP2",
+  "voicechatplus.settings.world_id_group": "%s (World ID)",
+  "voicechatplus.settings.semantic_group": "%s (TAB)"
 }

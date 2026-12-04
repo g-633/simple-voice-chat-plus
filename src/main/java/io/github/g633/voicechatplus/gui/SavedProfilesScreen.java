@@ -44,6 +44,8 @@ final class SavedProfilesScreen extends Screen {
             var keys=new TreeSet<>(known.getOrDefault(server,Set.of()));
             var existing=profiles.servers().get(server);
             if(existing!=null) keys.addAll(existing.worlds().keySet());
+            var parents=keys.stream().map(VoiceProfiles::parentGroup).filter(Objects::nonNull).toList();
+            keys.addAll(parents);
             for(String key:keys) targets.add(new ProfileScreen.Target(server,key));
         }
         pages=Math.max(1,(targets.size()+rows-1)/rows);

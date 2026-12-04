@@ -93,7 +93,8 @@ public final class AdvancedProfileScreen extends Screen {
     private String worldKey() {
         String value = dimension.getValue().strip();
         if (value.isEmpty()) return null;
-        if (value.matches("group:[a-z0-9][a-z0-9_-]{0,63}")) return value;
+        if (value.startsWith("group:"))
+            return value.matches("group:[a-z0-9][a-z0-9_-]{0,63}(?:/[a-z0-9][a-z0-9_-]{0,63})?") ? value : null;
         var id = Identifier.tryParse(value);
         return id == null ? null : "dimension:" + id;
     }

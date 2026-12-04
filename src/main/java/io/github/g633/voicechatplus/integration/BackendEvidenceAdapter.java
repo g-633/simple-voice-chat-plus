@@ -6,6 +6,7 @@ import io.github.g633.voicechatplus.core.BackendRegistry;
 import io.github.g633.voicechatplus.core.BackendDiagnostics;
 import io.github.g633.voicechatplus.RuntimeState;
 import io.github.g633.voicechatplus.core.WorldIdContext;
+import io.github.g633.voicechatplus.core.SemanticTab;
 import io.github.g633.voicechatplus.core.WorldIdRegistry;
 import io.github.g633.voicechatplus.core.ContextProviderChoice;
 import io.github.g633.voicechatplus.compat.xaero.XaeroSupport;
@@ -30,6 +31,15 @@ import net.minecraft.network.chat.Component;
  */
 public final class BackendEvidenceAdapter {
     private static final BackendEvidence EVIDENCE = new BackendEvidence();
+    private static final BackendEvidence SEMANTIC = new BackendEvidence();
+    private static BackendContextClassifier semanticClassifier = new BackendContextClassifier(Map.of());
+    private static Map<BackendContextClassifier.Signature,String> semanticRegistry = Map.of();
+    private static Set<String> semanticEndpoints = Set.of();
+    private static BackendContextClassifier.Observation semanticLatest;
+    private static String packetLabelDigest, reportedLabel;
+    private static boolean semanticConflict, labelDiagnostics;
+    private static int labelReports;
+    public enum Provider { WORLD_ID, SEMANTIC_TAB, LEGACY_TAB }
     private static long tick;
     private static BackendDiagnostics diagnostics;
     private static Map<BackendContextClassifier.Signature,String> diagnosticRegistry = Map.of();
@@ -67,6 +77,23 @@ public final class BackendEvidenceAdapter {
             System.getLogger("voicechatplus").log(System.Logger.Level.WARNING,
                     "Local backend registry rejected; group detection remains unavailable");
         }
+        labelDiagnostics = java.nio.file.Files.isRegularFile(path.resolveSibling("tab-label-diagnostics"),
+                java.nio.file.LinkOption.NOFOLLOW_LINKS);
+        try {
+            semanticRegistry = BackendRegistry.loadSemantic(path.resolveSibling("tab-worlds"));
+            semanticClassifier = new BackendContextClassifier(semanticRegistry);
+            semanticEndpoints = semanticRegistry.keySet().stream()
+                    .map(BackendContextClassifier.Signature::endpoint).collect(Collectors.toUnmodifiableSet());
+            var merged = new HashMap<String,Set<String>>();
+            groups.forEach((key,value) -> merged.put(key,new HashSet<>(value)));
+            semanticRegistry.forEach((key,value) -> merged.computeIfAbsent(key.endpoint(),k -> new HashSet<>()).add(value));
+            merged.replaceAll((key,value) -> Set.copyOf(value));
+            groups = Map.copyOf(merged);
+            endpoints = groups.keySet();
+        } catch (IOException | RuntimeException e) {
+            System.getLogger("voicechatplus").log(System.Logger.Level.WARNING,
+                    "Local semantic TAB registry rejected; structural detection unavailable");
+        }
         xaeroSupported = XaeroSupport.supported();
         try {
             var known = WorldIdRegistry.load(path.resolveSibling("world-ids"));
@@ -90,13 +117,42 @@ public final class BackendEvidenceAdapter {
     /** Called after vanilla's main-thread dispatch check. */
     public static void boundary() {
         if (!Minecraft.getInstance().isSameThread()) return;
-        EVIDENCE.invalidate();
+        resetTabEvidence();
         ids.invalidate();
         reportedIdState = null;
-        classifier.invalidate();
-        packetHeader = packetFooter = null;
-        latest = null;
         restrictBoundary();
+    }
+
+    private static void clearTabState() {
+        classifier.invalidate();
+        semanticClassifier.invalidate();
+        packetHeader = packetFooter = packetLabelDigest = null;
+        latest = semanticLatest = null;
+        semanticConflict = false;
+        reportedLabel = null;
+    }
+
+    private static void resetTabEvidence() {
+        EVIDENCE.invalidate();
+        SEMANTIC.invalidate();
+        clearTabState();
+    }
+
+    private static boolean reconcileTabContext(Minecraft client) {
+        long before = EVIDENCE.epoch(), beforeSemantic = SEMANTIC.epoch();
+        EVIDENCE.context(client.getConnection(),client.level,client.player);
+        SEMANTIC.context(client.getConnection(),client.level,client.player);
+        boolean changed = before != EVIDENCE.epoch() || beforeSemantic != SEMANTIC.epoch();
+        if (changed) clearTabState();
+        return changed;
+    }
+
+    public static Provider provider(Minecraft client) {
+        var listener = client.getConnection();
+        if (expectsWorldId(listener)) return Provider.WORLD_ID;
+        String endpoint = FabricContextAdapter.serverKey(listener);
+        return endpoint != null && semanticEndpoints.contains(endpoint)
+                ? Provider.SEMANTIC_TAB : Provider.LEGACY_TAB;
     }
 
     private static void restrictBoundary() {
@@ -116,10 +172,7 @@ public final class BackendEvidenceAdapter {
                 !expectsWorldId(source) || bridgeRejected || client.level==null || client.player==null) return;
         if (ids.receive(source,client.level,client.player,FabricContextAdapter.serverKey(source),id)) {
             // TAB may still describe the previous backend even with reused client objects.
-            EVIDENCE.invalidate();
-            classifier.invalidate();
-            packetHeader = packetFooter = null;
-            latest = null;
+            resetTabEvidence();
             restrictBoundary();
         }
     }
@@ -134,16 +187,48 @@ public final class BackendEvidenceAdapter {
     public static void tab(ClientPacketListener source, Component header, Component footer) {
         Minecraft client = Minecraft.getInstance();
         if (!client.isSameThread() || client.getConnection() != source) return;
+        boolean contextChanged = reconcileTabContext(client);
+        boolean idChanged = ids.context(source,client.level,client.player,FabricContextAdapter.serverKey(source));
+        if (contextChanged || idChanged) restrictBoundary();
+        var provider = provider(client);
         String h = hash(header), f = hash(footer);
-        if (!java.util.Objects.equals(packetHeader,h) || !java.util.Objects.equals(packetFooter,f)) {
+        if (!Objects.equals(packetHeader,h) || !Objects.equals(packetFooter,f)) {
             classifier.invalidate();
             latest = null;
-            if (!expectsWorldId(source)) restrictBoundary();
+            if (provider == Provider.LEGACY_TAB) restrictBoundary();
         }
+        String label = SemanticTab.label(header == null ? null : header.getString());
+        String labelDigest = label == null ? null : BackendContextClassifier.digest(label);
+        if (!Objects.equals(packetLabelDigest,labelDigest)) {
+            semanticClassifier.invalidate();
+            semanticLatest = null;
+            semanticConflict = false;
+            if (provider == Provider.SEMANTIC_TAB) restrictBoundary();
+        }
+        packetLabelDigest = labelDigest;
         packetHeader = h;
         packetFooter = f;
         EVIDENCE.tab(source, client.level, client.player, h, f);
-        if (expectsWorldId(source) && ContextProviderChoice.contradictory(ids.mappedGroup(),freshTabGroup(client))) {
+        SEMANTIC.tab(source,client.level,client.player,
+                labelDigest == null ? SemanticTab.NO_FOOTER : labelDigest,SemanticTab.NO_FOOTER);
+        String endpoint = FabricContextAdapter.serverKey(source);
+        if (labelDiagnostics && label != null && client.level != null && client.player != null &&
+                endpoint != null && (endpoints.contains(endpoint) || idEndpoints.contains(endpoint))) {
+            if (labelReports < 128 && !Objects.equals(reportedLabel,label)) {
+                reportedLabel = label;
+                labelReports++;
+                System.getLogger("voicechatplus").log(System.Logger.Level.INFO,
+                        "VOICEPLUS_TAB_WORLD_LABEL epoch="+SEMANTIC.epoch()+" label="+label);
+            }
+        }
+        String legacy = freshTabGroup(client), structural = freshSemanticGroup(client);
+        if (ContextProviderChoice.contradictory(structural,legacy)) {
+            semanticConflict = true;
+            semanticClassifier.invalidate();
+            if (provider == Provider.SEMANTIC_TAB) restrictBoundary();
+        }
+        if (provider == Provider.WORLD_ID && (ContextProviderChoice.contradictory(ids.mappedGroup(),legacy)
+                || ContextProviderChoice.contradictory(ids.mappedGroup(),structural))) {
             ids.contradict();
             restrictBoundary();
         }
@@ -158,8 +243,11 @@ public final class BackendEvidenceAdapter {
     public static BackendContextClassifier.Result result() {
         if (!Minecraft.getInstance().isSameThread())
             throw new IllegalStateException("Client-thread observation required");
-        return ContextProviderChoice.select(expectsWorldId(Minecraft.getInstance().getConnection()),
-                ids.result(),classifier.result());
+        return switch (provider(Minecraft.getInstance())) {
+            case WORLD_ID -> ids.result();
+            case SEMANTIC_TAB -> semanticClassifier.result();
+            case LEGACY_TAB -> classifier.result();
+        };
     }
 
     /** Registry choices for explicit saved-profile editing, not active identity. */
@@ -168,32 +256,26 @@ public final class BackendEvidenceAdapter {
     /** Do not offer a stale group while the settings screen is open. */
     public static String currentGroup(Minecraft client) {
         if (!client.isSameThread()) throw new IllegalStateException("Client thread required");
-        if (expectsWorldId(client.getConnection())) {
-            if (bridgeRejected || client.gameMode == null ||
-                    ContextProviderChoice.contradictory(ids.mappedGroup(),freshTabGroup(client))) return null;
+        var source = provider(client);
+        var sig = signature(client);
+        if (source == Provider.WORLD_ID) {
+            if (bridgeRejected || client.gameMode == null || ids.contradicted() ||
+                    ContextProviderChoice.contradictory(ids.mappedGroup(),freshTabGroup(client)) ||
+                    ContextProviderChoice.contradictory(ids.mappedGroup(),freshSemanticGroup(client))) return null;
             return ids.currentGroup(client.getConnection(),client.level,client.player,
                     FabricContextAdapter.serverKey(client.getConnection()));
         }
-        var group = classifier.result().group();
-        var observed = latest;
-        if (group == null || observed == null || observed.epoch() != EVIDENCE.epoch()) return null;
-        var listener = client.getConnection();
-        var level = client.level;
-        var player = client.player;
-        if (listener == null || level == null || player == null || client.gameMode == null) return null;
-        var signature = observed.signature();
-        var tab = (TabEvidenceAccess) client.gui.hud.getTabList();
-        String h = hash(tab.voicechatplus$header()), f = hash(tab.voicechatplus$footer());
-        var a = player.getAbilities();
-        String brand = listener.serverBrand();
-        if (brand == null || !java.util.Objects.equals(signature.endpoint(), FabricContextAdapter.serverKey(listener))
-                || !signature.dimensionHash().equals(BackendContextClassifier.digest(level.dimension().identifier().toString()))
-                || !signature.brandHash().equals(BackendContextClassifier.digest(brand))
-                || !signature.gameMode().equals(client.gameMode.getPlayerMode().getName())
-                || signature.invulnerable()!=a.invulnerable || signature.mayFly()!=a.mayfly
-                || signature.instantBuild()!=a.instabuild || signature.mayBuild()!=a.mayBuild
-                || !signature.headerHash().equals(h) || !signature.footerHash().equals(f)
-                || !EVIDENCE.fresh(listener,level,player,h,f)) return null;
+        boolean semantic = source == Provider.SEMANTIC_TAB;
+        var group = semantic ? semanticClassifier.result().group() : classifier.result().group();
+        var observed = semantic ? semanticLatest : latest;
+        var evidence = semantic ? SEMANTIC : EVIDENCE;
+        var current = semantic ? semanticSignature(client,sig) : sig;
+        if (semantic && (semanticConflict ||
+                ContextProviderChoice.contradictory(freshSemanticGroup(client),freshTabGroup(client)))) return null;
+        if (group == null || observed == null || observed.epoch() != evidence.epoch() ||
+                current == null || !current.equals(observed.signature()) ||
+                !evidence.fresh(client.getConnection(),client.level,client.player,
+                        current.headerHash(),current.footerHash())) return null;
         return group;
     }
 
@@ -225,23 +307,33 @@ public final class BackendEvidenceAdapter {
         return tabRegistry.get(signature);
     }
 
+    private static BackendContextClassifier.Signature semanticSignature(Minecraft client,BackendContextClassifier.Signature base) {
+        if (base == null) return null;
+        var header = ((TabEvidenceAccess)client.gui.hud.getTabList()).voicechatplus$header();
+        return SemanticTab.signature(base,SemanticTab.labelDigest(header == null ? null : header.getString()));
+    }
+
+    private static String freshSemanticGroup(Minecraft client) {
+        var sig = semanticSignature(client,signature(client));
+        if (sig == null || !SEMANTIC.fresh(client.getConnection(),client.level,client.player,
+                sig.headerHash(),sig.footerHash())) return null;
+        return semanticRegistry.get(sig);
+    }
+
     private static void sample(Minecraft client) {
         tick = Math.incrementExact(tick);
         var listener = client.getConnection();
         var level = client.level;
         var player = client.player;
         String endpoint = FabricContextAdapter.serverKey(listener);
-        long before = EVIDENCE.epoch();
-        EVIDENCE.context(listener,level,player);
+        boolean tabBoundary = reconcileTabContext(client);
         boolean idBoundary = ids.context(listener,level,player,endpoint);
-        if (before != EVIDENCE.epoch() || idBoundary) {
-            classifier.invalidate();
-            restrictBoundary();
-        }
-        latest = null;
+        if (tabBoundary || idBoundary) restrictBoundary();
+        latest = semanticLatest = null;
         var tracker = RuntimeState.instance().tracker();
         if (listener == null || level == null || player == null || client.gameMode == null) {
             classifier.invalidate();
+            semanticClassifier.invalidate();
             ids.suspend();
             if (tracker.hasGroupRules()) tracker.context(listener,null,null);
             return;
@@ -251,11 +343,21 @@ public final class BackendEvidenceAdapter {
         if (sig != null) latest = new BackendContextClassifier.Observation(EVIDENCE.epoch(),tick,sig,
                 EVIDENCE.fresh(listener,level,player,sig.headerHash(),sig.footerHash()),false);
         var tab = classifier.observe(latest);
-        boolean expectId = expectsWorldId(listener);
-        boolean conflict = expectId && ContextProviderChoice.contradictory(ids.mappedGroup(),
-                latest!=null && latest.freshTab() ? tabRegistry.get(sig) : null);
+        var semanticSig = semanticSignature(client,sig);
+        boolean semanticFresh = semanticSig != null && SEMANTIC.fresh(listener,level,player,
+                semanticSig.headerHash(),semanticSig.footerHash());
+        String legacy = latest != null && latest.freshTab() ? tabRegistry.get(sig) : null;
+        String structural = semanticFresh ? semanticRegistry.get(semanticSig) : null;
+        if (ContextProviderChoice.contradictory(structural,legacy)) semanticConflict = true;
+        if (semanticSig != null) semanticLatest = new BackendContextClassifier.Observation(
+                SEMANTIC.epoch(),tick,semanticSig,semanticFresh,semanticConflict);
+        var sem = semanticClassifier.observe(semanticLatest);
+        var source = provider(client);
+        boolean expectId = source == Provider.WORLD_ID;
+        boolean conflict = expectId && (ContextProviderChoice.contradictory(ids.mappedGroup(),legacy) ||
+                ContextProviderChoice.contradictory(ids.mappedGroup(),structural));
         var id = ids.observe(listener,level,player,endpoint,tick,bridgeRejected || conflict);
-        var selected = ContextProviderChoice.select(expectId,id,tab);
+        var selected = ContextProviderChoice.select(expectId,source==Provider.SEMANTIC_TAB,id,sem,tab);
         tracker.context(listener,dimension,selected.group());
         if (diagnostics != null) {
             if (expectId) {
