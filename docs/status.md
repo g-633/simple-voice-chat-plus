@@ -277,3 +277,9 @@ non-hub IDs, revisit/reconnect/dimension stability still open.
 Prefer optional server-ID provider with local mapping over full TAB
 hashes if validation succeeds. No policy changes or publication.
 See docs/verification/2026-12-05-world-id-live.md.
+
+Owner confirmed visit order MR1, MP1, MP2, MF, TZ, MR2. Seven
+World ID-to-world mappings are now established for the sampled run
+and preserved in a local ignored fixture. Next verify the same
+IDs on fresh connection and repeated world visits; then integrate
+optional Xaero provider and per-world overrides of group defaults.

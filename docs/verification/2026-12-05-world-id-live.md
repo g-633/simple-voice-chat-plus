@@ -32,3 +32,16 @@ provider and unknown handling; do not introduce a mandatory Xaero
 dependency or outgoing network queries. Confirm label mapping, repeat
 visits, reconnect and dimensions before relying on ID-based policies.
 No production addon, installed probe or registry changed in this gate.
+
+## Owner-confirmed visit order
+
+Owner clarified the non-hub visit order as MR1, MP1, MP2, MF, TZ,
+MR2. The existing 13 consecutive visit blocks match the seven
+distinct IDs and repeated hub returns. Local ignored mapping fixture
+records all seven labels paired with their observed numeric IDs,
+scoped to the configured canonical endpoint. The four available
+group-level TAB correlations agree with this order. Mapping is
+owner-confirmed for this single run; non-hub revisit, fresh
+connection and dimension stability still need verification. No
+numeric IDs or raw endpoint data added to the public source tree.
+No runtime provider or new policies enabled.
