@@ -254,3 +254,10 @@ and registry verified. Per-visit attribution remains limited by
 deduplication. See docs/verification/2026-12-04-alpha3-registry-retest.md.
 Next gate: manual voice policy and transition acceptance; variable TAB
 remains an unresolved robustness concern.
+
+Alternative world ID research: screenshot reveals explicit numbered
+world field erased by numeric normalization. Installed Xaero World
+Map 1.47.2 has server level ID consumer. A separate passive QA-only
+probe compiled and installed in closed test instance; actual server
+support and hook application unverified. No addon/registry changes.
+See docs/verification/2026-12-04-world-id-research.md.
