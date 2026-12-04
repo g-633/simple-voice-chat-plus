@@ -156,3 +156,13 @@ GUI checks with SPR/AmbientSounds present.
 See docs/verification/2026-12-04-ci-artifact.md.
 The Gradle dependency/build blocker is resolved. Final connected
 and manual acceptance and publication remain outstanding.
+
+## Pre-acceptance release preparation
+
+Release copy (EN/RU), draft notes, Modrinth listing fields, bug report
+template, Russian acceptance checklist and scoped license/security
+reviews are in docs/release/. No binary/source code changes, new CI,
+installation or public release. ARR SVC license and public API-addon
+documentation verified; explicit coverage of internal Mixins is not
+established, so publication review remains open. Actual artwork and
+final platform metadata, acceptance and publication remain pending.
