@@ -320,3 +320,11 @@ fixture, live bridge acceptance and label collection; then
 structural registry and no-Xaero acceptance and connected audio
 regression. See docs/backend-context.md and
 docs/verification/2026-12-05-semantic-tab-world-ui.md.
+
+Alpha.5 manual QA installation PASS: exact tested artifact and
+private seven-world ID registry installed in closed isolated
+instance, existing profile/distance/legacy registry preserved.
+Independent probe retained and label diagnostic enabled. Await
+manual all-world visit sequence, provider acceptance, label
+collection and GUI confirmation. No live semantic registry
+yet. See docs/verification/2026-12-05-alpha5-qa-install.md.
