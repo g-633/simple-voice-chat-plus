@@ -268,3 +268,12 @@ in 0.0.2; isolated synthetic transformed-packet smoke passed.
 Only probe updated in closed QA instance. Real Xaero level callback
 and server World ID availability remain unverified. See
 docs/verification/2026-12-05-world-id-probe-disconnect.md.
+
+2026-12-05 live World ID research: corrected QA probe confirms
+incoming Xaero channels and seven distinct server-supplied numeric
+level IDs (26 callbacks, seven repeated hub visits, six other visits).
+TAB footer variability reproduced. Exact named mapping for six
+non-hub IDs, revisit/reconnect/dimension stability still open.
+Prefer optional server-ID provider with local mapping over full TAB
+hashes if validation succeeds. No policy changes or publication.
+See docs/verification/2026-12-05-world-id-live.md.
