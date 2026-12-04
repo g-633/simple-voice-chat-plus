@@ -72,3 +72,38 @@ change in this gate; no new JAR installed or hosted CI started.
    existing alpha artifact and test instance unchanged until authorized
    replacement. No publication until the new gates and prior release
    gates are satisfied.
+
+## Second implementation gate — packet evidence
+
+BackendEvidence binds the most recent TAB digests to the exact
+listener, level and player identities. Invalidation clears evidence
+even if all three objects are reused. The passive Fabric adapter
+samples the tuple, rendered TAB, endpoint, game mode, brand, dimension
+and ability flags once per end-of-tick; it retains only a latest
+in-memory observation. No raw TAB content is retained by this adapter.
+
+Exact Minecraft 26.3 bytecode inspection confirmed that handleLogin,
+handleRespawn, handleConfigurationStart and handleTransfer call
+PacketUtils.ensureRunningOnSameThread. Three play-handler injections
+and one transfer injection run immediately after that call returns.
+TAB is sampled at handleTabListCustomisation TAIL, only for the current
+play listener on the client thread. Join/disconnect also invalidate.
+This is a client-thread barrier, not a network-arrival barrier.
+Rendered TAB accessors and runtime injection ordering still need
+isolated launch and actual transition verification. Evidence freshness
+means current identity and matching packet/rendered digests, not age.
+
+BackendEvidenceTest adds 18 assertions for stale tuples, reused
+objects, digests, missing context and explicit invalidation.
+The full core/SVC suite passes 742 assertions (557 core, 185 SVC).
+Local development packaging against the exact installed dependencies
+passes; artifact SHA256:
+7e701d0d92936fa7bdaac08646435a88e08eab1268230b107e111a751c21f060.
+All nine registered Mixin classes are present. No hosted CI or game
+launch for this artifact.
+
+The adapter deliberately does not instantiate the classifier or apply
+voice policies. The local signature registry, contradictory evidence
+checks, classifier wiring, atomic policy transition handling and GUI
+remain next gates. No default endpoint is added and no existing
+installed instance is modified.

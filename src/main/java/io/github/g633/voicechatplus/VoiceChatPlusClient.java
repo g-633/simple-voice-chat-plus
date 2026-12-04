@@ -16,6 +16,7 @@ public final class VoiceChatPlusClient implements ClientModInitializer {
         SvcMenuIntegration.register();
         var runtime = RuntimeState.instance();
         new FabricContextAdapter(runtime.tracker()).register();
+        io.github.g633.voicechatplus.integration.BackendEvidenceAdapter.register();
         PlaybackGate.register();
         System.getLogger("voicechatplus").log(System.Logger.Level.INFO,
                 "Experimental Voice Chat Plus client; profile gate={0}, config error={1}",

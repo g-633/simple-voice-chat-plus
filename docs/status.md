@@ -196,3 +196,9 @@ pure classifier and 223 synthetic assertions; existing 316 pure core
 assertions pass. See docs/backend-context.md. Runtime evidence adapter,
 policy integration, local registry, context-first GUI and exact binary
 tests still open. No change to existing alpha binary or test instance.
+
+Context-provider follow-up: passive packet evidence collector and
+three additional Mixin classes compile against Minecraft 26.3.
+18 new evidence assertions pass; 742 core/SVC assertions total.
+See docs/backend-context.md for exact developer JAR and scope.
+No registry, runtime classification or audio-policy change yet.
