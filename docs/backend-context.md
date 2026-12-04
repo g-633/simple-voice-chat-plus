@@ -1,0 +1,74 @@
+# Experimental backend-context provider
+
+Scope: independent implementation informed by owner-provided passive
+Minecraft 26.3 / Fabric 0.20.1 research. No private research code,
+raw TAB content, real endpoint or production fingerprint table copied
+into this public project. Classification is heuristic, not identity
+authentication or authorization.
+
+## Evidence and limits
+
+Seven sampled gameplay contexts yield five distinguishable groups:
+hub, MR1/MR2, MP1/MP2, TZ, MF. Shared dimension, address, brand,
+scoreboard and footer do not distinguish individual backends. Hub
+is Adventure with mayBuild=false; sampled survival groups are Survival
+with mayBuild=true. Digit-run normalization is lossy. Observed
+transitions temporarily lose client identity for roughly 400–650 ms.
+Live hub -> survival -> hub validation in the independent diagnostic
+project is evidence for its binary only, not Voice Chat Plus.
+
+## First implementation gate
+
+BackendContextClassifier is a pure, client-thread-confined classifier
+using an immutable mapping from exact observation signatures to
+context group keys. Signature includes canonical endpoint, normalized
+TAB header/footer digests, brand/dimension digests, mode and four
+ability flags. It requires fresh evidence tied to current objects and
+epoch, and no contradictory signals. Forty consecutive distinct tick
+samples with the same signature in the same epoch yield CANDIDATE.
+Null, stale, contradictory and unknown evidence immediately reset.
+A duplicate/gapped tick, changed signature or epoch starts over.
+No separate MR1/MR2 or MP1/MP2 key is invented.
+
+223 synthetic assertions passed, covering all five synthetic groups,
+normalization, endpoint isolation, mode mismatch, unknown evidence,
+stale TAB, contradictory evidence, boundaries and stabilization.
+Existing 316 pure core assertions passed (539 total). Included in
+standalone and Gradle check wiring. No runtime hook or audio policy
+change in this gate; no new JAR installed or hosted CI started.
+
+## Next implementation gates
+
+1. Implement client evidence collection with packet/lifecycle barriers
+   at login, respawn, configuration start, transfer and disconnect;
+   observe listener/player/level identity changes. Associate TAB
+   packets with the exact current objects and epoch. Check actual
+   client-thread injection ordering, including handlers rescheduled
+   from the network thread. A HEAD injection guarded by isSameThread
+   is not by itself proof of a timely audio boundary. Revalidate
+   rendered TAB against packet evidence; missing fresh TAB stays
+   UNKNOWN. Do not retain raw TAB, player data or network traffic.
+2. Load an explicitly enabled, bounded local signature registry for
+   supported endpoint(s), separate from generic profiles. Validate
+   schema, reject conflicting signatures, allow future rule updates.
+   No implicit address aliases; no guessing from mutable player
+   lists, coordinates or display labels. Unknown stays unknown.
+3. Extend existing ContextTracker/ProfileSession, not a second audio
+   gate. Distinguish dimension and group keys, define precedence
+   server -> dimension -> confirmed group and restrictive resolution
+   while unknown when group rules exist. Preserve normal native
+   behavior with no profiles, existing profile format and manual mute.
+   Publish transition invalidation atomically to audio readers and
+   audit old playback epochs/queues. Do not claim instant silence
+   or privacy guarantees. Stable candidate is not permission to
+   perform any gameplay action.
+4. Context-first RU/EN GUI: server display name, automatic address,
+   friendly group label, explicit heuristic/unknown status, server or
+   dimension or group scope, saved profile list, advanced raw details.
+   Offer MR1/MR2 and MP1/MP2 as shared groups only.
+5. Verify exact new candidate in isolated client and real transitions,
+   including stale/missing TAB, reconnect, configuration phase, unknown
+   group, rapid hops, manual mute, receive and queued audio. Keep
+   existing alpha artifact and test instance unchanged until authorized
+   replacement. No publication until the new gates and prior release
+   gates are satisfied.

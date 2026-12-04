@@ -186,3 +186,13 @@ default, no profiles. See
 docs/verification/2026-12-04-manual-qa-instance-prepared.md.
 User acceptance and upstream internal-hook licensing clarification
 remain open.
+
+## Backend context research follow-up
+
+Separate feat/context-provider branch starts from 0484a0c. Owner's
+passive research establishes five heuristic context groups among
+seven gameplay contexts, not authenticated backend identity. Added
+pure classifier and 223 synthetic assertions; existing 316 pure core
+assertions pass. See docs/backend-context.md. Runtime evidence adapter,
+policy integration, local registry, context-first GUI and exact binary
+tests still open. No change to existing alpha binary or test instance.
