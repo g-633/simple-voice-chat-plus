@@ -39,3 +39,4 @@ jobs:
             build/libs/SHA256SUMS
           if-no-files-found: error
           retention-days: 7
+# Verify Gradle test configuration
