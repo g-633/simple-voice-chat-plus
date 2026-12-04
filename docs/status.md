@@ -283,3 +283,10 @@ World ID-to-world mappings are now established for the sampled run
 and preserved in a local ignored fixture. Next verify the same
 IDs on fresh connection and repeated world visits; then integrate
 optional Xaero provider and per-world overrides of group defaults.
+
+2026-12-05 fresh-client/reordered-visit check PASS: hub, MP2,
+MR2, MP1 and MR1 repeat the previous World IDs. MF/TZ not revisited;
+server restart and dimension behavior remain open. Select server
+World ID as preferred provider for next implementation gate, with
+optional Xaero and structural TAB fallback. See
+docs/verification/2026-12-05-world-id-reconnect.md.
