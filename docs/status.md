@@ -209,3 +209,10 @@ passed, developer JAR compiled. Private five-group fixture replay
 passed but is not live classification evidence. No fingerprints
 published, no instance modified. GUI and runtime verification remain
 open; see docs/backend-context.md.
+
+Context-first GUI gate: primary screen, saved/registry group list and
+advanced editor implemented in feat/context-provider. 799 core/SVC
+assertions and 48 GUI checks per locale (EN/RU) pass on exact developer
+artifact cb8d60c8. See docs/verification/2026-12-04-context-ui.md.
+Physical UI, live proxy transitions and connected voice acceptance
+remain open. No change to installed alpha or release CI.

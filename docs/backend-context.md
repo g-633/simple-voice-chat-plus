@@ -154,3 +154,38 @@ behavior, local registry installation and user-facing profile editing
 remain unverified. Next: isolated runtime smoke and context-first GUI,
 then live transition acceptance. No CI triggered, no installed
 instance or production change.
+
+## Fourth implementation gate — context-first settings
+
+Quick settings no longer expose technical text fields. They display
+the saved multiplayer server name (host fallback), dimension, heuristic
+world group and current automatic policy, not native microphone status.
+Default scope is the identified group when available, otherwise the
+entire server; explicit scope selection cycles the available server,
+dimension and group targets. Unknown group is not offered as current
+world. A context change while the editor is open resets the pending
+quick selection; saving checks the current tuple again. The old
+technical editor remains available through Advanced.
+
+Profiles and worlds lists existing rules and configured registry groups
+(including inherited/unsaved groups), with paging and a fixed-target
+editor for offline changes. Server host is a fallback in the list,
+with the standard port omitted. Explicit INHERIT removes the rule.
+The registry is loaded locally on startup; no public fingerprint
+table or automatic registry download. Reserved friendly group labels
+are hub, mr-group, mp-group, tz and mf; generic keys remain literal.
+The profile storage format is unchanged.
+
+Local artifact SHA256:
+cb8d60c8e55c4d69f520bc8c878101fe10e14c6e509ea54870b57059597c4c7e.
+799 core/SVC assertions pass, 72 matching translation keys, archive
+and ownership audit passes. Isolated headless client with SVC,
+SPR, AmbientSounds and Mod Menu: 48 GUI assertions in English and
+48 in Russian on the same developer binary. Synthetic five-group
+registry, no server connection. Both entrypoints, offline rule save/
+remove, widget bounds at the tested resolution, advanced and distance
+navigation, safe SPR fallback. See dated verification.
+Physical layout/input, live identity classification and transition
+ordering, connected voice regression, contradictory evidence and
+release CI are not established by this GUI test. Existing PepeLite
+and its alpha QA copy remain unchanged.

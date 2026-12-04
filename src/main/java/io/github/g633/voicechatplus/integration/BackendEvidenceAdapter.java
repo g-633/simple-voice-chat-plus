@@ -25,6 +25,7 @@ public final class BackendEvidenceAdapter {
     private static long tick;
     private static BackendContextClassifier classifier = new BackendContextClassifier(Map.of());
     private static Set<String> endpoints = Set.of();
+    private static Map<String, Set<String>> groups = Map.of();
     private static String packetHeader, packetFooter;
     private static BackendContextClassifier.Observation latest;
 
@@ -35,8 +36,11 @@ public final class BackendEvidenceAdapter {
         try {
             var known = BackendRegistry.load(path);
             classifier = new BackendContextClassifier(known);
-            endpoints = known.keySet().stream().map(BackendContextClassifier.Signature::endpoint)
-                    .collect(Collectors.toUnmodifiableSet());
+            groups = known.entrySet().stream().collect(Collectors.groupingBy(
+                    e -> e.getKey().endpoint(),
+                    Collectors.mapping(Map.Entry::getValue, Collectors.toUnmodifiableSet())));
+            groups = Map.copyOf(groups);
+            endpoints = groups.keySet();
         } catch (IOException | RuntimeException e) {
             System.getLogger("voicechatplus").log(System.Logger.Level.WARNING,
                     "Local backend registry rejected; group detection remains unavailable");
@@ -85,6 +89,35 @@ public final class BackendEvidenceAdapter {
         if (!Minecraft.getInstance().isSameThread())
             throw new IllegalStateException("Client-thread observation required");
         return classifier.result();
+    }
+
+    /** Registry choices for explicit saved-profile editing, not active identity. */
+    public static Map<String, Set<String>> configuredGroups() { return groups; }
+
+    /** Do not offer a stale group while the settings screen is open. */
+    public static String currentGroup(Minecraft client) {
+        if (!client.isSameThread()) throw new IllegalStateException("Client thread required");
+        var group = classifier.result().group();
+        var observed = latest;
+        if (group == null || observed == null || observed.epoch() != EVIDENCE.epoch()) return null;
+        var listener = client.getConnection();
+        var level = client.level;
+        var player = client.player;
+        if (listener == null || level == null || player == null || client.gameMode == null) return null;
+        var signature = observed.signature();
+        var tab = (TabEvidenceAccess) client.gui.hud.getTabList();
+        String h = hash(tab.voicechatplus$header()), f = hash(tab.voicechatplus$footer());
+        var a = player.getAbilities();
+        String brand = listener.serverBrand();
+        if (brand == null || !java.util.Objects.equals(signature.endpoint(), FabricContextAdapter.serverKey(listener))
+                || !signature.dimensionHash().equals(BackendContextClassifier.digest(level.dimension().identifier().toString()))
+                || !signature.brandHash().equals(BackendContextClassifier.digest(brand))
+                || !signature.gameMode().equals(client.gameMode.getPlayerMode().getName())
+                || signature.invulnerable()!=a.invulnerable || signature.mayFly()!=a.mayfly
+                || signature.instantBuild()!=a.instabuild || signature.mayBuild()!=a.mayBuild
+                || !signature.headerHash().equals(h) || !signature.footerHash().equals(f)
+                || !EVIDENCE.fresh(listener,level,player,h,f)) return null;
+        return group;
     }
 
     private static String hash(Component value) {
