@@ -247,3 +247,10 @@ Added one exact local hub signature variant (six records, five
 groups), parser/replay passed. Prior registry backed up; no binary
 or policy change. Restart QA for renewed acceptance.
 See docs/verification/2026-12-04-alpha3-live-context.md.
+
+Alpha.3 registry retest: owner reports correct GUI names; logs confirm
+hub (added footer variant), MP group and TZ candidates. Exact binary
+and registry verified. Per-visit attribution remains limited by
+deduplication. See docs/verification/2026-12-04-alpha3-registry-retest.md.
+Next gate: manual voice policy and transition acceptance; variable TAB
+remains an unresolved robustness concern.
