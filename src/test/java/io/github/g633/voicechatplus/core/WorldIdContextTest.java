@@ -79,8 +79,12 @@ public final class WorldIdContextTest {
         check(c.observe(conn,level,player,HOST,42,false).stableTicks()==1);
         check(c.observe(conn,level,player,HOST,43,true).phase()==UNKNOWN);
         check(c.hasEvidence());
-        check(c.observe(conn,level,player,HOST,44,false).stableTicks()==1);
+        check(c.observe(conn,level,player,HOST,44,false).phase()==UNKNOWN);
+        check(c.contradicted());
+        check(!c.receive(conn,level,player,HOST,-10));
+        check(c.observe(conn,level,player,HOST,45,false).phase()==UNKNOWN);
         check(c.receive(conn,level,player,HOST,999));
+        check(!c.contradicted());
         check(c.observe(conn,level,player,HOST,45,false).phase()==UNKNOWN && c.hasEvidence());
         check(c.receive(conn,level,player,HOST,20));
         for(int i=46;i<86;i++) c.observe(conn,level,player,HOST,i,false);
@@ -122,6 +126,22 @@ public final class WorldIdContextTest {
         check(!session.state().passIncoming());
         tracker.context(conn,dim,null);
         check(!session.state().passIncoming());
+        var unknown=new BackendContextClassifier.Result(UNKNOWN,null,0);
+        var stable=new BackendContextClassifier.Result(CANDIDATE,A,40);
+        var coarse=new BackendContextClassifier.Result(CANDIDATE,"group:build",40);
+        var stabilizing=new BackendContextClassifier.Result(STABILIZING,null,39);
+        check(ContextProviderChoice.select(true,unknown,coarse)==unknown);
+        check(ContextProviderChoice.select(true,stabilizing,coarse)==stabilizing);
+        check(ContextProviderChoice.select(true,stable,coarse)==stable);
+        check(ContextProviderChoice.select(false,stable,coarse)==coarse);
+        check(ContextProviderChoice.select(false,unknown,coarse)==coarse);
+        check(!ContextProviderChoice.contradictory(A,"group:build"));
+        check(!ContextProviderChoice.contradictory(A,A));
+        check(!ContextProviderChoice.contradictory(A,null));
+        check(!ContextProviderChoice.contradictory(null,coarse.group()));
+        check(ContextProviderChoice.contradictory(A,B));
+        check(ContextProviderChoice.contradictory(A,"group:hub"));
+        check(ContextProviderChoice.contradictory("group:hub","group:build"));
         System.out.println("WORLD_ID_CONTEXT_TESTS=PASS checks="+checks);
     }
 }

@@ -299,3 +299,13 @@ No runtime bridge, new binary or GUI integration yet; installed
 alpha.3 remains on TAB fingerprints. Next gate: optional Xaero
 callback bridge and provider arbitration. See docs/backend-context.md
 and docs/verification/2026-12-05-world-id-core.md.
+
+2026-12-05 alpha.4 optional Xaero provider integrated and built.
+1140 core/SVC assertions PASS; headless startup PASS both with
+and without Xaero, transformed hook verified. ID expected but
+unknown/contradicted remains conservative. Previous TAB fallback
+retained for clients without supported Xaero; semantic parsing
+and friendly individual labels remain next gates. Live bridge
+acceptance and actual audio behavior not verified. Installed
+alpha.3 and research probe unchanged. See
+docs/verification/2026-12-05-world-id-provider.md.

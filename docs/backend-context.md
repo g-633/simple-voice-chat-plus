@@ -235,3 +235,40 @@ conflicting received ID, implement semantic TAB label parsing after
 confirming the actual labels, expose friendly child scopes in GUI.
 Test with and without Xaero, then verify the exact new binary and
 transition/audio behavior. These are not implemented in this gate.
+
+## Sixth implementation gate — optional Xaero runtime bridge
+
+The adapter loads the separate local world-ids registry and merges
+its named profile choices with the legacy TAB registry. A separate
+optional Mixin config enables the MapProcessor.onServerLevelId(int)
+TAIL hook only for Xaero World Map version 1.47.2. The normal build
+has no Xaero classes on its compile classpath and bundles none.
+The bridge uses reflection to check getForPlayer(current local player)
+and processor reference identity against the callback receiver.
+Client thread, active listener, current player connection and
+configured endpoint must match. No new network channel or request.
+This validates the current processor, not origin provenance of a
+possibly queued callback; actual connected callback order is still
+a required test. Compatibility checks use exact metadata version,
+not a mandatory hash or authenticated server ID.
+
+For a supported Xaero installation and endpoint explicitly configured
+in world-ids, ID is authoritative for profile selection. Missing,
+unknown, unready or rejected ID never downgrades to TAB; unsupported
+or absent Xaero retains the legacy TAB classifier. Exact fresh
+legacy TAB signature matching a different coarse group is positive
+contradiction, latched until a changed ID or identity/boundary reset.
+Unrecognized/changed footer is not required to match and alone
+does not revoke ID context. New ID clears old TAB evidence and
+revokes prior context; existing lifecycle and packet barriers reset
+both providers. Forty contiguous stable ticks remain required.
+Optional diagnostics emit at most 128 ID phase/group/evidence/conflict
+records per launch, without numeric IDs. A failed optional injection
+or bridge can leave an explicitly configured ID endpoint unknown;
+we deliberately do not guess a fallback when an ID is expected.
+
+The GUI now receives individual keys from the same adapter, but
+friendly child labels, parent selection in quick settings, advanced
+editor child-key support and structural TAB fallback are still open.
+No new binary or registry is installed in the manual QA instance
+yet. See dated provider verification for startup and hook evidence.
