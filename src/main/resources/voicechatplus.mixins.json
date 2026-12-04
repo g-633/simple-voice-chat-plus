@@ -9,7 +9,10 @@
     "SoftwareSpeakerMixin",
     "SpeakerPlaybackMixin",
     "PacketPlaybackMixin",
-    "ChannelPlaybackMixin"
+    "ChannelPlaybackMixin",
+    "TabEvidenceAccess",
+    "ContextPacketMixin",
+    "ContextTransferMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -70,6 +70,9 @@ public final class Probe implements ClientModInitializer {
             }
             case 1 -> {
                 check(screen instanceof ProfileScreen, "mod menu factory");
+                press(screen,"voicechatplus.settings.advanced");
+                screen=client.gui.screen();
+                check(screen instanceof AdvancedProfileScreen,"advanced editor");
                 var fields=screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).toList();
                 check(fields.size()==2, "profile fields");
                 check(!button(screen,"voicechatplus.settings.save").active, "invalid address disabled");
@@ -87,6 +90,9 @@ public final class Probe implements ClientModInitializer {
                 profile(screen,VoicePolicy.INHERIT);
                 check(runtime.session().state().passIncoming() && runtime.session().state().passOutgoing(),"live restore");
                 runtime.tracker().disconnect(token);
+                press(screen,"voicechatplus.settings.done");
+                screen=client.gui.screen();
+                check(screen instanceof ProfileScreen,"return to quick settings");
                 press(screen,"voicechatplus.settings.distance_open");
             }
             case 3 -> {

@@ -35,3 +35,15 @@ e80500a599e0d0d7f9fcea435ff7c42b7f95349acd5850f61ef75c7a87fa3b05,
 key rebinding, rendering, scroll behavior and audio remain to be tested
 in game for this artifact. Prior startup evidence covers its original SHA
 only. No changes to the working PepeLite instance.
+
+## Context-first redesign (feat/context-provider)
+
+See docs/backend-context.md and the dated context UI verification.
+The initial technical screen described above is retained as Advanced.
+The primary screen presents current server, heuristic group, dimension,
+automatic policy and scope; a paged Profiles and worlds screen allows
+fixed-target editing of configured groups and saved rules. Both
+original menu entrypoints lead to the primary screen. The default
+scope is a recognized group, otherwise the server. No profile format
+migration is required. The initial alpha integration branch remains
+unchanged pending review.

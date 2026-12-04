@@ -25,9 +25,11 @@
     "voicechat": "2.6.27+26.3"
   },
   "mixins": [
-    "voicechatplus.mixins.json"
+    "voicechatplus.mixins.json",
+    "voicechatplus.xaero.mixins.json"
   ],
   "suggests": {
-    "modmenu": "21.0.1"
+    "modmenu": "21.0.1",
+    "xaeroworldmap": "1.47.2"
   }
 }

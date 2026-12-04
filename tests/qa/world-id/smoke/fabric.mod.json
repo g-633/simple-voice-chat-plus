@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"voiceplus_worldid_smoke","version":"0.0.1","environment":"client","entrypoints":{"client":["voiceplus.qa.worldidsmoke.Smoke"]},"depends":{"voiceplus_worldid_qa":"0.0.2","fabric-api":"*"}}

@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"voiceplus.qa.worldid.mixin","compatibilityLevel":"JAVA_25","client":["PacketProbe","LevelProbe"],"injectors":{"defaultRequire":1}}

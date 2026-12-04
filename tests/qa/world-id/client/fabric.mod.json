@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"voiceplus_worldid_qa","version":"0.0.2","environment":"client","mixins":["voiceplus-worldid-qa.mixins.json"],"depends":{"minecraft":"26.3","xaeroworldmap":"1.47.2"}}

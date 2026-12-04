@@ -9,7 +9,7 @@ import java.util.Objects;
 public final class ContextTracker {
     private final ProfileSession session;
     private VoiceProfiles profiles;
-    private String dimensionId;
+    private String dimensionId, groupKey;
     private Object connection;
     private long generation;
     private String serverKey;
@@ -25,7 +25,7 @@ public final class ContextTracker {
         if (connection != null && serverKey != null) session.disconnect(generation);
         connection = token;
         serverKey = server;
-        dimensionId = null;
+        dimensionId = groupKey = null;
         if (server != null) generation = session.connect(server);
     }
 
@@ -33,21 +33,40 @@ public final class ContextTracker {
     public void dimension(Object token, String identifier) {
         if (token == null || connection != token || serverKey == null) return;
         dimensionId = identifier;
-        session.world(generation, resolvedWorld());
+        groupKey = null;
+        session.context(generation, dimensionId, groupKey, false);
     }
 
-    private String resolvedWorld() {
-        if (serverKey == null || dimensionId == null) return null;
-        var profile = profiles.servers().get(serverKey);
-        if (profile != null && !profile.worlds().keySet().stream()
-                .allMatch(k -> k.startsWith("dimension:"))) return null;
-        return "dimension:" + dimensionId;
+    /** The provider supplies only stabilized group keys or null. */
+    public void context(Object token, String dimension, String group) {
+        if (token == null || connection != token || serverKey == null) return;
+        if (Objects.equals(dimensionId, dimension) && Objects.equals(groupKey, group)) return;
+        boolean lostGroup = groupKey != null && !Objects.equals(groupKey, group);
+        dimensionId = dimension;
+        groupKey = group;
+        session.context(generation, dimensionId, groupKey, lostGroup);
+    }
+
+    /** Only active play-connection boundaries can invalidate its policy. */
+    public void boundary(Object token) {
+        if (token == null || connection != token || serverKey == null) return;
+        dimensionId = groupKey = null;
+        session.context(generation, null, null, true);
+    }
+
+    /** Client thread only: the play listener can already have disappeared. */
+    public void boundaryCurrent() {
+        boundary(connection);
+    }
+
+    public boolean hasGroupRules() {
+        return serverKey != null && profiles.hasGroupRules(serverKey);
     }
 
     /** Called only after an explicit successful save, on the client thread. */
     public void applySaved(VoiceProfiles replacement) {
         profiles = Objects.requireNonNull(replacement);
-        session.applySaved(replacement, resolvedWorld());
+        session.applySavedContext(replacement, dimensionId, groupKey);
     }
 
     public void disconnect(Object token) {
@@ -55,6 +74,6 @@ public final class ContextTracker {
         if (serverKey != null) session.disconnect(generation);
         connection = null;
         serverKey = null;
-        dimensionId = null;
+        dimensionId = groupKey = null;
     }
 }

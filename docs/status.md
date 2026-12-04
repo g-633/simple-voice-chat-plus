@@ -186,3 +186,145 @@ default, no profiles. See
 docs/verification/2026-12-04-manual-qa-instance-prepared.md.
 User acceptance and upstream internal-hook licensing clarification
 remain open.
+
+## Backend context research follow-up
+
+Separate feat/context-provider branch starts from 0484a0c. Owner's
+passive research establishes five heuristic context groups among
+seven gameplay contexts, not authenticated backend identity. Added
+pure classifier and 223 synthetic assertions; existing 316 pure core
+assertions pass. See docs/backend-context.md. Runtime evidence adapter,
+policy integration, local registry, context-first GUI and exact binary
+tests still open. No change to existing alpha binary or test instance.
+
+Context-provider follow-up: passive packet evidence collector and
+three additional Mixin classes compile against Minecraft 26.3.
+18 new evidence assertions pass; 742 core/SVC assertions total.
+See docs/backend-context.md for exact developer JAR and scope.
+No registry, runtime classification or audio-policy change yet.
+
+Context-provider third gate: optional strict local registry and atomic
+dimension/group policy resolution implemented, 799 core/SVC assertions
+passed, developer JAR compiled. Private five-group fixture replay
+passed but is not live classification evidence. No fingerprints
+published, no instance modified. GUI and runtime verification remain
+open; see docs/backend-context.md.
+
+Context-first GUI gate: primary screen, saved/registry group list and
+advanced editor implemented in feat/context-provider. 799 core/SVC
+assertions and 48 GUI checks per locale (EN/RU) pass on exact developer
+artifact cb8d60c8. See docs/verification/2026-12-04-context-ui.md.
+Physical UI, live proxy transitions and connected voice acceptance
+remain open. No change to installed alpha or release CI.
+
+## Alpha.2 QA candidate
+
+Version bumped to 0.1.0-alpha.2. Reproducible local developer JAR
+65df411d, 2183 standalone assertions passed, content audit passed.
+Installed only into closed PepeLite-VoicePlus-QA with the local
+five-group registry; previous alpha.1 retained for rollback and
+existing profile/distance settings unchanged. Another running
+instance was left untouched. Exact new runtime and live transitions
+not yet tested, hosted CI and publication remain pending. See
+docs/verification/2026-12-04-alpha2-qa-prepared.md and
+docs/release/manual-qa-alpha2-ru.md.
+
+Alpha.2 owner live feedback: MP1/MP2 remain unknown, other visited
+groups recognized. Exact installed binary and registry verified.
+Do not relax matching; alpha.3 adds opt-in bounded diagnostic
+snapshots, no policy changes. 936 core/SVC assertions pass.
+See docs/verification/2026-12-04-alpha2-live-context.md.
+
+Diagnostic alpha.3 installed in closed QA instance only; previous
+alpha.2 retained for rollback. Local diagnostic marker enabled;
+registry and existing settings unchanged. Awaiting MP1/MP2
+observations. No runtime fix claimed.
+
+Alpha.3 live diagnostics: MP group reached CANDIDATE with original
+signature; hub fresh TAB differed only in footer. Original MP failure
+not explained; deduplicated records do not prove both MP visits.
+Added one exact local hub signature variant (six records, five
+groups), parser/replay passed. Prior registry backed up; no binary
+or policy change. Restart QA for renewed acceptance.
+See docs/verification/2026-12-04-alpha3-live-context.md.
+
+Alpha.3 registry retest: owner reports correct GUI names; logs confirm
+hub (added footer variant), MP group and TZ candidates. Exact binary
+and registry verified. Per-visit attribution remains limited by
+deduplication. See docs/verification/2026-12-04-alpha3-registry-retest.md.
+Next gate: manual voice policy and transition acceptance; variable TAB
+remains an unresolved robustness concern.
+
+Alternative world ID research: screenshot reveals explicit numbered
+world field erased by numeric normalization. Installed Xaero World
+Map 1.47.2 has server level ID consumer. A separate passive QA-only
+probe compiled and installed in closed test instance; actual server
+support and hook application unverified. No addon/registry changes.
+See docs/verification/2026-12-04-world-id-research.md.
+
+2026-12-05: passive probe 0.0.1 caused a configuration disconnect
+because its helper was in the Mixin package. Fixed package/access
+in 0.0.2; isolated synthetic transformed-packet smoke passed.
+Only probe updated in closed QA instance. Real Xaero level callback
+and server World ID availability remain unverified. See
+docs/verification/2026-12-05-world-id-probe-disconnect.md.
+
+2026-12-05 live World ID research: corrected QA probe confirms
+incoming Xaero channels and seven distinct server-supplied numeric
+level IDs (26 callbacks, seven repeated hub visits, six other visits).
+TAB footer variability reproduced. Exact named mapping for six
+non-hub IDs, revisit/reconnect/dimension stability still open.
+Prefer optional server-ID provider with local mapping over full TAB
+hashes if validation succeeds. No policy changes or publication.
+See docs/verification/2026-12-05-world-id-live.md.
+
+Owner confirmed visit order MR1, MP1, MP2, MF, TZ, MR2. Seven
+World ID-to-world mappings are now established for the sampled run
+and preserved in a local ignored fixture. Next verify the same
+IDs on fresh connection and repeated world visits; then integrate
+optional Xaero provider and per-world overrides of group defaults.
+
+2026-12-05 fresh-client/reordered-visit check PASS: hub, MP2,
+MR2, MP1 and MR1 repeat the previous World IDs. MF/TZ not revisited;
+server restart and dimension behavior remain open. Select server
+World ID as preferred provider for next implementation gate, with
+optional Xaero and structural TAB fallback. See
+docs/verification/2026-12-05-world-id-reconnect.md.
+
+2026-12-05 World ID core implemented: explicit bounded registry,
+identity-scoped stabilization, hierarchical group/individual policy
+inheritance and conservative coarse-group fallback. 2508 standalone
+assertions PASS; all seven local registry mappings replay PASS.
+No runtime bridge, new binary or GUI integration yet; installed
+alpha.3 remains on TAB fingerprints. Next gate: optional Xaero
+callback bridge and provider arbitration. See docs/backend-context.md
+and docs/verification/2026-12-05-world-id-core.md.
+
+2026-12-05 alpha.4 optional Xaero provider integrated and built.
+1140 core/SVC assertions PASS; headless startup PASS both with
+and without Xaero, transformed hook verified. ID expected but
+unknown/contradicted remains conservative. Previous TAB fallback
+retained for clients without supported Xaero; semantic parsing
+and friendly individual labels remain next gates. Live bridge
+acceptance and actual audio behavior not verified. Installed
+alpha.3 and research probe unchanged. See
+docs/verification/2026-12-05-world-id-provider.md.
+
+2026-12-05 alpha.5: structural TAB provider and individual-world
+GUI implemented. 1182 core/SVC checks PASS; 97 EN and 97 RU
+headless GUI checks PASS, without/with Xaero respectively.
+Repeated local build identical. Real structural label mapping
+not yet configured; needs opt-in live label observation. Next
+gate: exact alpha.5 manual QA replacement with private World ID
+fixture, live bridge acceptance and label collection; then
+structural registry and no-Xaero acceptance and connected audio
+regression. See docs/backend-context.md and
+docs/verification/2026-12-05-semantic-tab-world-ui.md.
+
+Alpha.5 manual QA installation PASS: exact tested artifact and
+private seven-world ID registry installed in closed isolated
+instance, existing profile/distance/legacy registry preserved.
+Independent probe retained and label diagnostic enabled. Await
+manual all-world visit sequence, provider acceptance, label
+collection and GUI confirmation. No live semantic registry
+yet. See docs/verification/2026-12-05-alpha5-qa-install.md.
