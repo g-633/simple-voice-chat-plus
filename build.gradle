@@ -31,7 +31,7 @@ processResources {
 }
 def executableChecks = [
     'core.CoreTest', 'core.ProfileTest', 'core.ProfileStoreTest',
-    'core.ContextTrackerTest', 'core.VolumeStepTest', 'core.DistancePlaybackTest', 'core.ProfileEditorTest', 'core.LiveProfileTest', 'core.DistanceSettingsTest', 'core.PlaybackEpochTest', 'core.BackendContextClassifierTest', 'core.BackendEvidenceTest', 'core.BackendRegistryTest', 'core.GroupPolicyTest', 'core.BackendDiagnosticsTest',
+    'core.ContextTrackerTest', 'core.VolumeStepTest', 'core.DistancePlaybackTest', 'core.ProfileEditorTest', 'core.LiveProfileTest', 'core.DistanceSettingsTest', 'core.PlaybackEpochTest', 'core.BackendContextClassifierTest', 'core.BackendEvidenceTest', 'core.BackendRegistryTest', 'core.GroupPolicyTest', 'core.BackendDiagnosticsTest', 'core.WorldIdContextTest',
     'integration.SvcAudioGateTest'
 ]
 executableChecks.each { checkClass ->

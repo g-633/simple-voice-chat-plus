@@ -189,3 +189,49 @@ Physical layout/input, live identity classification and transition
 ordering, connected voice regression, contradictory evidence and
 release CI are not established by this GUI test. Existing PepeLite
 and its alpha QA copy remain unchanged.
+
+## Fifth implementation gate — server World ID core
+
+The earlier five-group limitation is historical: later live research
+found seven distinct server-provided Xaero level IDs, with hub and
+four numbered worlds repeated after reconnect and reordered visits.
+See the 2026-12-05 World ID verification records. Prefer server IDs
+once a validated runtime bridge exists. Current installed alpha.3
+still uses the older TAB signature provider.
+
+WorldIdRegistry defines a separate optional local registry
+(config/voicechatplus/world-ids, planned runtime path). Format:
+voicechatplus-world-ids-v1 followed by LF-terminated TSV rows:
+canonical endpoint, signed decimal int32 ID, context name. Names
+are lowercase ASCII identifiers or parent/child pairs (each up to
+64 characters). The parser rejects duplicate endpoint/ID and
+endpoint/name pairs, invalid encoding, noncanonical endpoints and
+numbers, malformed names, oversize input (16 KiB/128 records) and
+final-component symlinks. Missing file yields an empty registry.
+No automatic learning or real endpoint/ID defaults in source.
+
+WorldIdContext is a pure client-thread state machine. A future
+adapter must establish the provenance of each current-session
+server callback before calling receive. Evidence is tied to exact
+listener/level/player references and endpoint; any identity change
+or explicit boundary clears it. New/changed ID revokes prior
+candidate immediately; duplicate same-ID callbacks do not restart
+stabilization. Forty contiguous tick samples are required; gaps
+or duplicate ticks restart. Unknown IDs and contradictory evidence
+remain UNKNOWN, distinct from absence of evidence. This core does
+not establish packet provenance, hook timing or fallback selection.
+
+Existing group rules remain unchanged in storage. A child key
+group:parent/child inherits server -> dimension -> parent -> child.
+A coarse parent-only match uses the strictest parent/child policy,
+rather than granting a particular child's override. Unknown group
+retains existing conservative resolution. No automatic migration
+of saved rules. Unrelated existing flat groups retain their meaning.
+
+Next: bridge exact supported Xaero callback to the current play
+session with optional dependency/compatibility checks, coordinate
+provider invalidation and fallback without relaxing an unknown or
+conflicting received ID, implement semantic TAB label parsing after
+confirming the actual labels, expose friendly child scopes in GUI.
+Test with and without Xaero, then verify the exact new binary and
+transition/audio behavior. These are not implemented in this gate.

@@ -290,3 +290,12 @@ server restart and dimension behavior remain open. Select server
 World ID as preferred provider for next implementation gate, with
 optional Xaero and structural TAB fallback. See
 docs/verification/2026-12-05-world-id-reconnect.md.
+
+2026-12-05 World ID core implemented: explicit bounded registry,
+identity-scoped stabilization, hierarchical group/individual policy
+inheritance and conservative coarse-group fallback. 2508 standalone
+assertions PASS; all seven local registry mappings replay PASS.
+No runtime bridge, new binary or GUI integration yet; installed
+alpha.3 remains on TAB fingerprints. Next gate: optional Xaero
+callback bridge and provider arbitration. See docs/backend-context.md
+and docs/verification/2026-12-05-world-id-core.md.
