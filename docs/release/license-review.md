@@ -14,7 +14,7 @@ Engineering review, not a legal opinion.
 | Mod Menu 21.0.1 | Installed metadata MIT | Optional separate dependency |
 | Sound Physics Remastered 1.5.2+26.3 | Installed metadata GPL; upstream GPL-3.0 | Optional compatibility target, no bundled code |
 | AmbientSounds 6.3.11 | Installed metadata LGPL-3.0-only; upstream LGPL-3.0 | Optional compatibility target, no bundled code |
-| LWJGL 3.4.3 | Used via Minecraft; exact version license review pending | Do not bundle |
+| LWJGL 3.4.3 | Upstream 3.4.3/LICENSE.md: BSD-3-Clause | Do not bundle |
 | Gradle wrapper | Apache-2.0, license retained | Build tooling only |
 
 Primary sources:
@@ -28,6 +28,7 @@ Primary sources:
 - https://github.com/TerraformersMC/ModMenu
 - https://github.com/henkelmax/sound-physics-remastered
 - https://github.com/CreativeMD/AmbientSounds
+- https://github.com/LWJGL/lwjgl3/blob/3.4.3/LICENSE.md
 
 Minecraft permits independently authored mods under its conditions,
 not redistribution of modified game binaries. The SVC author supports
@@ -46,5 +47,4 @@ commit archive including Gradle files, wrapper, scripts and resources.
 The sources JAR alone is not the full buildable source tree.
 Use original artwork, no copied SVC/Minecraft icons.
 
-Status: packaging checks PASS; upstream internal-hook permission and
-exact LWJGL license review remain open. No publication authorized.
+Status: packaging checks PASS; upstream internal-hook permission remains open. No publication authorized.

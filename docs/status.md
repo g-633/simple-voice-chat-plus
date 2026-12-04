@@ -166,3 +166,13 @@ installation or public release. ARR SVC license and public API-addon
 documentation verified; explicit coverage of internal Mixins is not
 established, so publication review remains open. Actual artwork and
 final platform metadata, acceptance and publication remain pending.
+
+Pre-release housekeeping: all seven original feature PR heads verified
+as ancestors of 4a1583f and PRs #1–7 closed as superseded, with comments;
+branches retained. PR #8 is the sole open integration PR. LWJGL 3.4.3
+license checked against its upstream tag (BSD-3-Clause).
+Test instance PepeLite-VoicePlus-QA has not yet been created; defer
+launcher-managed copy and exact candidate installation to owner
+acceptance. No binary changes. Leet RDC transient busy/empty wait
+response observed and documented in g-633/leet-rdc#8; the process
+completed and its final output was consumed, without mutation retry.
