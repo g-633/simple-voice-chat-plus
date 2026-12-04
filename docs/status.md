@@ -137,3 +137,12 @@ out. No CI launched. A proposed combined Hear Self/network probe could
 not be started because the remote tool call was blocked; no evidence
 from that attempt. Consolidated manual acceptance and release gates are
 in docs/alpha-release.md. Working PepeLite and production unchanged.
+
+## First hosted CI run
+
+Run 47234261704 at cabb1b1 compiled and assembled successfully, but
+Gradle :test failed on empty framework discovery. Corrected the
+test task configuration while retaining the main-based check
+dependencies. Native OpenAL tests remain separately verified.
+See docs/verification/2026-12-04-first-ci.md. Awaiting successful
+CI on the corrected commit; no release artifacts uploaded.

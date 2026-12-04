@@ -48,3 +48,15 @@ tasks.named('jar') {
     from('LICENSE')
     from('LINKING-EXCEPTION.md')
 }
+
+// These are executable main-based checks, not JUnit tests. Keep the
+// standard test task while allowing an empty discovery result; all
+// executableChecks above remain mandatory dependencies of check.
+tasks.named('test', Test) {
+    failOnNoDiscoveredTests = false
+}
+
+tasks.named('sourcesJar') {
+    from('LICENSE')
+    from('LINKING-EXCEPTION.md')
+}
