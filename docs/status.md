@@ -239,3 +239,11 @@ Diagnostic alpha.3 installed in closed QA instance only; previous
 alpha.2 retained for rollback. Local diagnostic marker enabled;
 registry and existing settings unchanged. Awaiting MP1/MP2
 observations. No runtime fix claimed.
+
+Alpha.3 live diagnostics: MP group reached CANDIDATE with original
+signature; hub fresh TAB differed only in footer. Original MP failure
+not explained; deduplicated records do not prove both MP visits.
+Added one exact local hub signature variant (six records, five
+groups), parser/replay passed. Prior registry backed up; no binary
+or policy change. Restart QA for renewed acceptance.
+See docs/verification/2026-12-04-alpha3-live-context.md.
