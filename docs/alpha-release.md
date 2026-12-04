@@ -78,3 +78,13 @@ packaging as a verified Gradle release. Publish alpha (not stable) only
 after review and acceptance; include the known limitations and precise
 Minecraft/Fabric/SVC compatibility. No CI or publication was initiated
 by this checkpoint.
+
+## Hosted build result — 2026-12-04
+
+The earlier Gradle blocker is resolved by successful GitHub-hosted CI.
+Use the exact audited CI candidate from run 47235917135 (artifact
+15788992971; expires 2026-12-11), not the local developer JAR.
+Binary SHA256:
+10555ecdaad754566567b71399bdfc25a7159ceff2af4a109dac6409bfdaf835.
+37 isolated GUI checks passed on this binary. Remaining real-player
+acceptance remains as above. See the dated CI artifact record.

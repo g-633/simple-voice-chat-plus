@@ -146,3 +146,13 @@ test task configuration while retaining the main-based check
 dependencies. Native OpenAL tests remain separately verified.
 See docs/verification/2026-12-04-first-ci.md. Awaiting successful
 CI on the corrected commit; no release artifacts uploaded.
+
+## Successful hosted build and CI artifact
+
+Run 47235917135 succeeded at 4df34bb6 (501 Java/SVC assertions).
+Downloaded binary and sources JARs passed checksums, content and
+source parity audits. Exact CI binary 10555ecd passed 37 isolated
+GUI checks with SPR/AmbientSounds present.
+See docs/verification/2026-12-04-ci-artifact.md.
+The Gradle dependency/build blocker is resolved. Final connected
+and manual acceptance and publication remain outstanding.
