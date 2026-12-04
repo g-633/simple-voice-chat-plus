@@ -3,6 +3,7 @@ package io.github.g633.voicechatplus.integration;
 import io.github.g633.voicechatplus.core.BackendContextClassifier;
 import io.github.g633.voicechatplus.core.BackendEvidence;
 import io.github.g633.voicechatplus.core.BackendRegistry;
+import io.github.g633.voicechatplus.core.BackendDiagnostics;
 import io.github.g633.voicechatplus.RuntimeState;
 import net.fabricmc.loader.api.FabricLoader;
 import java.io.IOException;
@@ -23,6 +24,8 @@ import net.minecraft.network.chat.Component;
 public final class BackendEvidenceAdapter {
     private static final BackendEvidence EVIDENCE = new BackendEvidence();
     private static long tick;
+    private static BackendDiagnostics diagnostics;
+    private static Map<BackendContextClassifier.Signature,String> diagnosticRegistry = Map.of();
     private static BackendContextClassifier classifier = new BackendContextClassifier(Map.of());
     private static Set<String> endpoints = Set.of();
     private static Map<String, Set<String>> groups = Map.of();
@@ -36,6 +39,11 @@ public final class BackendEvidenceAdapter {
         try {
             var known = BackendRegistry.load(path);
             classifier = new BackendContextClassifier(known);
+            if (java.nio.file.Files.isRegularFile(path.resolveSibling("backend-diagnostics"),
+                    java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                diagnostics = new BackendDiagnostics();
+                diagnosticRegistry = known;
+            }
             groups = known.entrySet().stream().collect(Collectors.groupingBy(
                     e -> e.getKey().endpoint(),
                     Collectors.mapping(Map.Entry::getValue, Collectors.toUnmodifiableSet())));
@@ -163,5 +171,10 @@ public final class BackendEvidenceAdapter {
                 EVIDENCE.fresh(listener, level, player, header, footer), false);
         var classified = classifier.observe(latest);
         tracker.context(listener, dimension, classified.group());
+        if (diagnostics != null) {
+            String report = diagnostics.report(latest, classified, diagnosticRegistry);
+            if (report != null) System.getLogger("voicechatplus").log(System.Logger.Level.INFO,
+                    "VOICEPLUS_CONTEXT_DIAGNOSTIC " + report);
+        }
     }
 }

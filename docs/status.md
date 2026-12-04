@@ -228,3 +228,9 @@ instance was left untouched. Exact new runtime and live transitions
 not yet tested, hosted CI and publication remain pending. See
 docs/verification/2026-12-04-alpha2-qa-prepared.md and
 docs/release/manual-qa-alpha2-ru.md.
+
+Alpha.2 owner live feedback: MP1/MP2 remain unknown, other visited
+groups recognized. Exact installed binary and registry verified.
+Do not relax matching; alpha.3 adds opt-in bounded diagnostic
+snapshots, no policy changes. 936 core/SVC assertions pass.
+See docs/verification/2026-12-04-alpha2-live-context.md.
