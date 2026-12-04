@@ -176,3 +176,13 @@ launcher-managed copy and exact candidate installation to owner
 acceptance. No binary changes. Leet RDC transient busy/empty wait
 response observed and documented in g-633/leet-rdc#8; the process
 completed and its final output was consumed, without mutation retry.
+
+## Manual QA instance
+
+PepeLite-VoicePlus-QA created and statically audited with exact
+CI binary 10555ecd. Original instance selected-file manifest unchanged;
+no automatic launch or connection. Native attenuation and muted PTT
+default, no profiles. See
+docs/verification/2026-12-04-manual-qa-instance-prepared.md.
+User acceptance and upstream internal-hook licensing clarification
+remain open.
