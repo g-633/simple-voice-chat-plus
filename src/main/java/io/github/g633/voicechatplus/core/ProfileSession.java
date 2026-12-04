@@ -10,6 +10,8 @@ public final class ProfileSession {
     private VoiceProfiles profiles;
     private boolean configError;
     private volatile State state;
+    private boolean scoped;
+    private String dimensionId, groupKey;
 
     public ProfileSession(VoiceProfiles profiles) {
         this(profiles, false);
@@ -26,6 +28,8 @@ public final class ProfileSession {
     /** New connection: invalidate all earlier context events. */
     public synchronized long connect(String serverKey) {
         VoiceProfiles.requireKey(serverKey);
+        scoped = false;
+        dimensionId = groupKey = null;
         long generation = Math.incrementExact(state.generation());
         publish(generation, serverKey, null, profiles.resolve(serverKey, null));
         return generation;
@@ -35,14 +39,32 @@ public final class ProfileSession {
     public synchronized boolean world(long generation, String worldKey) {
         State before = state;
         if (!before.connected() || before.generation() != generation) return false;
+        scoped = false;
+        dimensionId = groupKey = null;
         VoicePolicy next = profiles.resolve(before.serverKey(), worldKey);
         if (worldKey == null) next = VoiceProfiles.stricter(before.policy(), next);
         publish(generation, before.serverKey(), worldKey, next);
         return true;
     }
 
+    /** Publish dimension and group together; never expose an intermediate relaxed policy. */
+    public synchronized boolean context(long generation, String dimension, String group, boolean boundary) {
+        State before = state;
+        if (!before.connected() || before.generation() != generation) return false;
+        scoped = true;
+        dimensionId = dimension;
+        groupKey = group;
+        String key = profiles.contextKey(before.serverKey(), dimension, group);
+        VoicePolicy next = profiles.resolveContext(before.serverKey(), dimension, group);
+        if (key == null) next = VoiceProfiles.stricter(before.policy(), next);
+        publish(generation, before.serverKey(), key, next, boundary && profiles.hasGroupRules(before.serverKey()));
+        return true;
+    }
+
     public synchronized boolean disconnect(long generation) {
         if (!state.connected() || state.generation() != generation) return false;
+        scoped = false;
+        dimensionId = groupKey = null;
         publish(generation, null, null, VoicePolicy.DISABLED);
         return true;
     }
@@ -54,15 +76,19 @@ public final class ProfileSession {
             publish(before.generation(), null, null, VoicePolicy.DISABLED);
             return;
         }
-        VoicePolicy next = profiles.resolve(before.serverKey(), before.worldKey());
-        if (before.worldKey() == null) next = VoiceProfiles.stricter(before.policy(), next);
-        publish(before.generation(), before.serverKey(), before.worldKey(), next);
+        String key = scoped ? profiles.contextKey(before.serverKey(), dimensionId, groupKey) : before.worldKey();
+        VoicePolicy next = scoped ? profiles.resolveContext(before.serverKey(), dimensionId, groupKey)
+                : profiles.resolve(before.serverKey(), key);
+        if (key == null) next = VoiceProfiles.stricter(before.policy(), next);
+        publish(before.generation(), before.serverKey(), key, next);
     }
 
     /** Explicitly saved policy, resolved against the latest known context in one publication. */
     public synchronized void applySaved(VoiceProfiles replacement, String worldKey) {
         profiles = Objects.requireNonNull(replacement);
         configError = false;
+        scoped = false;
+        dimensionId = groupKey = null;
         State before = state;
         if (!before.connected()) {
             publish(before.generation(), null, null, VoicePolicy.DISABLED);
@@ -72,13 +98,33 @@ public final class ProfileSession {
         }
     }
 
+    public synchronized void applySavedContext(VoiceProfiles replacement, String dimension, String group) {
+        profiles = Objects.requireNonNull(replacement);
+        configError = false;
+        scoped = true;
+        dimensionId = dimension;
+        groupKey = group;
+        State before = state;
+        if (!before.connected()) {
+            publish(before.generation(), null, null, VoicePolicy.DISABLED);
+        } else {
+            publish(before.generation(), before.serverKey(),
+                    profiles.contextKey(before.serverKey(), dimension, group),
+                    profiles.resolveContext(before.serverKey(), dimension, group));
+        }
+    }
+
     private void publish(long generation, String serverKey, String worldKey, VoicePolicy policy) {
+        publish(generation, serverKey, worldKey, policy, false);
+    }
+
+    private void publish(long generation, String serverKey, String worldKey, VoicePolicy policy, boolean forceEpoch) {
         var before = state;
         var effective = configError ? VoicePolicy.DISABLED : policy;
         boolean enabled = configError || !profiles.servers().isEmpty();
         boolean pass = !enabled || (serverKey != null && effective.allowReceive(false));
         long epoch = before == null ? 0 : before.playbackEpoch();
-        if (before != null && before.passIncoming() != pass) epoch = Math.incrementExact(epoch);
+        if (before != null && (forceEpoch || before.passIncoming() != pass)) epoch = Math.incrementExact(epoch);
         state = new State(generation, serverKey, worldKey, effective, enabled, configError, epoch);
     }
 

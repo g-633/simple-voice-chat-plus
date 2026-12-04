@@ -34,6 +34,42 @@ public record VoiceProfiles(Map<String, ServerProfile> servers) {
         return result;
     }
 
+    /** Dimension policy, then a confirmed heuristic group override. */
+    public VoicePolicy resolveContext(String serverKey, String dimensionId, String groupKey) {
+        var server = servers.get(requireKey(serverKey));
+        if (server == null) return VoicePolicy.NORMAL;
+        if (dimensionId == null || hasOpaqueRules(serverKey)) return resolve(serverKey, null);
+        VoicePolicy base = resolve(serverKey, "dimension:" + dimensionId);
+        if (groupKey != null) {
+            if (!groupKey.startsWith("group:")) throw new IllegalArgumentException("Invalid group key");
+            return VoicePolicy.resolve(base, server.worlds().getOrDefault(groupKey, VoicePolicy.INHERIT));
+        }
+        // Group unknown: include every possible group override, but do
+        // not discard a known dimension's own restrictions.
+        for (var entry : server.worlds().entrySet()) {
+            if (entry.getKey().startsWith("group:"))
+                base = stricter(base, VoicePolicy.resolve(base, entry.getValue()));
+        }
+        return base;
+    }
+
+    boolean hasOpaqueRules(String serverKey) {
+        var server = servers.get(serverKey);
+        return server != null && server.worlds().keySet().stream()
+                .anyMatch(k -> !k.startsWith("dimension:") && !k.startsWith("group:"));
+    }
+
+    boolean hasGroupRules(String serverKey) {
+        var server = servers.get(serverKey);
+        return server != null && server.worlds().keySet().stream().anyMatch(k -> k.startsWith("group:"));
+    }
+
+    String contextKey(String serverKey, String dimensionId, String groupKey) {
+        if (dimensionId == null || hasOpaqueRules(serverKey)) return null;
+        if (groupKey != null) return groupKey;
+        return hasGroupRules(serverKey) ? null : "dimension:" + dimensionId;
+    }
+
     static VoicePolicy stricter(VoicePolicy a, VoicePolicy b) {
         if (a == VoicePolicy.DISABLED || b == VoicePolicy.DISABLED) return VoicePolicy.DISABLED;
         if (a == VoicePolicy.MIC_MUTED || b == VoicePolicy.MIC_MUTED) return VoicePolicy.MIC_MUTED;

@@ -107,3 +107,50 @@ voice policies. The local signature registry, contradictory evidence
 checks, classifier wiring, atomic policy transition handling and GUI
 remain next gates. No default endpoint is added and no existing
 installed instance is modified.
+
+## Third implementation gate — local registry and group policies
+
+Optional local config/voicechatplus/backends is read once on startup.
+UTF-8, max 64 KiB, 128 records, exact header
+voicechatplus-backends-v1 and newline-terminated tab-separated rows:
+group ID, canonical DNS/IPv4 endpoint with explicit port, dimension
+digest, brand digest, TAB header digest, TAB footer digest, game mode,
+four binary ability flags (invulnerable, mayFly, instantBuild, mayBuild).
+Duplicate signatures, malformed digests/ports/flags, invalid encoding
+and final-component symlinks are rejected. Missing registry disables
+classification; a rejected registry leaves group context unknown.
+The profile configuration is not rewritten or relaxed on registry error.
+Registry currently does not support IPv6 endpoints, runtime reload,
+automatic discovery or independent contradictory-label rules.
+
+Group keys use group:<id> in the existing profile format. Resolution
+is server -> known dimension -> stabilized group override. Unknown
+group includes the strictest applicable group policy and previous
+restriction until stable evidence arrives; unknown dimension or legacy
+opaque keys use conservative whole-profile resolution. Explicit profile
+save recomputes policy without discarding unrelated rules. Native user
+mute remains separate. Current client-thread boundary invalidates the
+group and advances playback epoch for profiles with group rules, even
+if receive admission is unchanged. No configured rules preserves
+native operation. TAB digest change invalidates before next tick.
+Loss/change of player/level/listener invalidates observed identity;
+the tracker can invalidate its previously active connection even if
+the Minecraft listener is already unavailable. This is not a guarantee
+of instantaneous silence or packet-arrival synchronization.
+
+Private local QA fixture prepared from the independently observed
+five groups. Registry parsed and all five signatures replayed through
+40 ticks successfully. It is ignored by Git, not installed in the
+existing instance, not bundled or published. MR1/MR2 and MP1/MP2
+remain shared groups. No live classification established by replay.
+
+18 new registry and 39 new group-policy assertions pass. Total
+614 pure core and 185 SVC assertions (799). Exact local developer
+artifact SHA256:
+5853daa225d445dda71c30e62768d1f989249b0f8d367079680d52fc09ebc3a5.
+Compilation only for the new runtime integration; actual Mixin
+application, packet timing, conflicting labels, connected voice
+behavior, local registry installation and user-facing profile editing
+remain unverified. Next: isolated runtime smoke and context-first GUI,
+then live transition acceptance. No CI triggered, no installed
+instance or production change.

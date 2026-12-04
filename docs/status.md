@@ -202,3 +202,10 @@ three additional Mixin classes compile against Minecraft 26.3.
 18 new evidence assertions pass; 742 core/SVC assertions total.
 See docs/backend-context.md for exact developer JAR and scope.
 No registry, runtime classification or audio-policy change yet.
+
+Context-provider third gate: optional strict local registry and atomic
+dimension/group policy resolution implemented, 799 core/SVC assertions
+passed, developer JAR compiled. Private five-group fixture replay
+passed but is not live classification evidence. No fingerprints
+published, no instance modified. GUI and runtime verification remain
+open; see docs/backend-context.md.
