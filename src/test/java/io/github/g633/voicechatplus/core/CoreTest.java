@@ -1,6 +1,5 @@
 package io.github.g633.voicechatplus.core;
 
-import static io.github.g633.voicechatplus.core.VoicePolicy.*;
 import static io.github.g633.voicechatplus.core.DistanceGain.Mode.*;
 
 public final class CoreTest {
@@ -13,19 +12,6 @@ public final class CoreTest {
         check(Math.abs(actual - expected) < 1e-9);
     }
     public static void main(String[] args) {
-        check(VoicePolicy.resolve(MIC_MUTED, INHERIT) == MIC_MUTED);
-        check(VoicePolicy.resolve(DISABLED, NORMAL) == NORMAL);
-        check(VoicePolicy.resolve(INHERIT, INHERIT) == NORMAL);
-        for (VoicePolicy p : VoicePolicy.values()) {
-            check(!p.allowTransmit(true, false));
-            check(!p.allowTransmit(false, true));
-            check(!p.allowReceive(true));
-        }
-        check(NORMAL.allowTransmit(false, false));
-        check(!MIC_MUTED.allowTransmit(false, false));
-        check(MIC_MUTED.allowReceive(false));
-        check(!DISABLED.allowTransmit(false, false));
-        check(!DISABLED.allowReceive(false));
         near(DistanceGain.target(NATIVE, 12, 48, .3), .3);
         near(DistanceGain.target(COMFORT, 24, 48, .5), .75);
         near(DistanceGain.target(LINEAR, 24, 48, .5), .5);

@@ -23,7 +23,7 @@ public final class SvcMenuIntegration {
                 if (y < 4 || y + 20 > height - 4 || overlaps(screen, x, y, w, 20)) continue;
                 Screens.getWidgets(screen).add(Button.builder(
                         Component.translatable("voicechatplus.settings.open"),
-                        b -> client.gui.setScreen(new ProfileScreen(screen)))
+                        b -> client.gui.setScreen(new DistanceScreen(screen)))
                         .bounds(x, y, w, 20).build());
                 return;
             }

@@ -16,13 +16,9 @@ mkdir -p "$out"
     src/main/java/io/github/g633/voicechatplus/core/DistanceGain.java \
     src/main/java/io/github/g633/voicechatplus/core/NativeDistanceCorrection.java \
     src/main/java/io/github/g633/voicechatplus/integration/OpenALDistanceAdapter.java \
-    src/main/java/io/github/g633/voicechatplus/integration/OpenALQueueDrain.java \
-    src/test/java/io/github/g633/voicechatplus/audio/OpenALQueueDrainTest.java \
     src/test/java/io/github/g633/voicechatplus/audio/OpenALEfxDistanceTest.java \
     src/test/java/io/github/g633/voicechatplus/audio/OpenALDistanceTest.java
 "$JAVA_HOME/bin/java" --enable-native-access=ALL-UNNAMED -cp "$out:$cp" \
     io.github.g633.voicechatplus.audio.OpenALDistanceTest
-"$JAVA_HOME/bin/java" --enable-native-access=ALL-UNNAMED -cp "$out:$cp" \
-    io.github.g633.voicechatplus.audio.OpenALQueueDrainTest
 "$JAVA_HOME/bin/java" --enable-native-access=ALL-UNNAMED -cp "$out:$cp" \
     io.github.g633.voicechatplus.audio.OpenALEfxDistanceTest

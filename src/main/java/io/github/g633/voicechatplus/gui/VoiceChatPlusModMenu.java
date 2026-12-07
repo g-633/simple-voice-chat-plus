@@ -5,6 +5,6 @@ import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 
 public final class VoiceChatPlusModMenu implements ModMenuApi {
     @Override public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return ProfileScreen::new;
+        return DistanceScreen::new;
     }
 }
