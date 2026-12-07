@@ -29,11 +29,7 @@ processResources {
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }
 }
-def executableChecks = [
-    'core.CoreTest', 'core.ProfileTest', 'core.ProfileStoreTest',
-    'core.ContextTrackerTest', 'core.VolumeStepTest', 'core.DistancePlaybackTest', 'core.ProfileEditorTest', 'core.LiveProfileTest', 'core.DistanceSettingsTest', 'core.PlaybackEpochTest', 'core.BackendContextClassifierTest', 'core.BackendEvidenceTest', 'core.BackendRegistryTest', 'core.GroupPolicyTest', 'core.BackendDiagnosticsTest', 'core.WorldIdContextTest', 'core.SemanticTabTest',
-    'integration.SvcAudioGateTest'
-]
+def executableChecks = ['core.CoreTest', 'core.VolumeStepTest', 'core.DistancePlaybackTest', 'core.DistanceSettingsTest']
 executableChecks.each { checkClass ->
     def taskName = 'verify' + checkClass.tokenize('.').last()
     tasks.register(taskName, JavaExec) {

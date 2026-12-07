@@ -6,13 +6,7 @@
   "client": [
     "MouseHandlerMixin",
     "NativeSpeakerMixin",
-    "SoftwareSpeakerMixin",
-    "SpeakerPlaybackMixin",
-    "PacketPlaybackMixin",
-    "ChannelPlaybackMixin",
-    "TabEvidenceAccess",
-    "ContextPacketMixin",
-    "ContextTransferMixin"
+    "SoftwareSpeakerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

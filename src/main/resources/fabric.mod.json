@@ -3,15 +3,12 @@
   "id": "voicechatplus",
   "version": "${version}",
   "name": "Simple Voice Chat Plus",
-  "description": "Independent client-side voice chat quality-of-life add-on (experimental integration).",
+  "description": "Independent client-side volume and distance controls for Simple Voice Chat.",
   "license": "GPL-3.0-only",
   "environment": "client",
   "entrypoints": {
     "client": [
       "io.github.g633.voicechatplus.VoiceChatPlusClient"
-    ],
-    "voicechat": [
-      "io.github.g633.voicechatplus.integration.VoiceChatPlusPlugin"
     ],
     "modmenu": [
       "io.github.g633.voicechatplus.gui.VoiceChatPlusModMenu"
@@ -25,11 +22,9 @@
     "voicechat": "2.6.27+26.3"
   },
   "mixins": [
-    "voicechatplus.mixins.json",
-    "voicechatplus.xaero.mixins.json"
+    "voicechatplus.mixins.json"
   ],
   "suggests": {
-    "modmenu": "21.0.1",
-    "xaeroworldmap": "1.47.2"
+    "modmenu": "21.0.1"
   }
 }

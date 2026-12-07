@@ -1,9 +1,0 @@
-{
-  "required": false,
-  "minVersion": "0.8",
-  "package": "io.github.g633.voicechatplus.xaeromixin",
-  "plugin": "io.github.g633.voicechatplus.compat.xaero.XaeroMixinPlugin",
-  "compatibilityLevel": "JAVA_25",
-  "client": ["ServerLevelIdMixin"],
-  "injectors": {"defaultRequire": 0}
-}
